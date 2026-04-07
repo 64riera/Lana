@@ -22,7 +22,7 @@ struct RootView: View {
     var body: some View {
         Group {
             if hasCompletedOnboarding {
-                ContentView()
+                TransactionsListView()
             } else {
                 OnboardingFlow()
             }

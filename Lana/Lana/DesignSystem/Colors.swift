@@ -78,6 +78,18 @@ extension Color {
             UIColor(lanaHex: trait.userInterfaceStyle == .dark ? dark : light)
         })
     }
+
+    /// Parses a hex string ("0xF59E0B" or "F59E0B" or "#F59E0B") into a
+    /// Color. Returns `lanaAccent` on parse failure so the UI never
+    /// renders an empty space — categories carry hex strings on the
+    /// model and we need a graceful fallback for malformed values.
+    static func lanaHex(_ string: String) -> Color {
+        var trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.hasPrefix("#") { trimmed.removeFirst() }
+        if trimmed.lowercased().hasPrefix("0x") { trimmed.removeFirst(2) }
+        guard let value = UInt32(trimmed, radix: 16) else { return .lanaAccent }
+        return Color(uiColor: UIColor(lanaHex: value))
+    }
 }
 
 private extension UIColor {

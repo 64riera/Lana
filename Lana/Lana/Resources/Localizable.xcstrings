@@ -188,6 +188,13 @@
         }
       }
     },
+    "Account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuenta" } }
+      }
+    },
     "Account name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -389,6 +396,139 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Yours, private by default" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Tuyos, privados por defecto" } }
+      }
+    },
+    "Add note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add note" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Agregar nota" } }
+      }
+    },
+    "Date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Date" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Fecha" } }
+      }
+    },
+    "Delete this transaction?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete this transaction?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Eliminar esta transacción?" } }
+      }
+    },
+    "Edit transaction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit transaction" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Editar transacción" } }
+      }
+    },
+    "Expense" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Expense" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gasto" } }
+      }
+    },
+    "From" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "From" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desde" } }
+      }
+    },
+    "Income" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Income" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ingreso" } }
+      }
+    },
+    "New transaction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New transaction" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nueva transacción" } }
+      }
+    },
+    "No transactions yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No transactions yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay transacciones" } }
+      }
+    },
+    "Notes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Notes" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Notas" } }
+      }
+    },
+    "Select" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Select" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Seleccionar" } }
+      }
+    },
+    "Tap the plus button to record your first one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tap the plus button to record your first one." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Toca el botón más para registrar la primera." } }
+      }
+    },
+    "To" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "To" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hacia" } }
+      }
+    },
+    "Today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hoy" } }
+      }
+    },
+    "Transactions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transactions" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Transacciones" } }
+      }
+    },
+    "Transfer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transfer" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Transferencia" } }
+      }
+    },
+    "Transaction type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transaction type" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tipo de transacción" } }
+      }
+    },
+    "Uncategorized" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Uncategorized" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin categoría" } }
+      }
+    },
+    "Yesterday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yesterday" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ayer" } }
       }
     }
   },

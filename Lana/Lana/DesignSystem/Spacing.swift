@@ -94,4 +94,8 @@ enum LanaSize {
     static let minTouchTarget: CGFloat = 44
     /// Comfortable button height (above HIG min for ergonomics).
     static let buttonHeight: CGFloat = 52
+    /// Calculator-style keypad key height. Intentionally larger than
+    /// the standard button height — the new-transaction sheet's
+    /// fastest-path requires huge tap targets.
+    static let keypadButton: CGFloat = 64
 }
