@@ -530,6 +530,76 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Yesterday" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Ayer" } }
       }
+    },
+    "Categorized expenses will show up here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Categorized expenses will show up here." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Los gastos categorizados aparecerán aquí." } }
+      }
+    },
+    "Daily spending" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily spending" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gasto diario" } }
+      }
+    },
+    "Net" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Net" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Neto" } }
+      }
+    },
+    "No spending recorded yet this month." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No spending recorded yet this month." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay gastos registrados este mes." } }
+      }
+    },
+    "Overview" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Overview" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Resumen" } }
+      }
+    },
+    "Spent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Spent" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gastado" } }
+      }
+    },
+    "month to date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "month to date" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "en lo que va del mes" } }
+      }
+    },
+    "This month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This month" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Este mes" } }
+      }
+    },
+    "Top categories" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top categories" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Top categorías" } }
+      }
+    },
+    "Total balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total balance" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Saldo total" } }
+      }
     }
   },
   "version" : "1.0"

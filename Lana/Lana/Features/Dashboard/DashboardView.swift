@@ -1,0 +1,297 @@
+//
+//  DashboardView.swift
+//  Lana
+//
+//  Home tab. The 3-second story:
+//   1. Hero balance with the month-to-date delta.
+//   2. This-month card (income, expense, net).
+//   3. Daily expenses bar chart for the current month.
+//   4. Top 5 expense categories with a donut + legend.
+//   5. Quick add transaction (FAB).
+//
+//  Pull to refresh re-runs the view model. Every chart and number is
+//  derived from pure functions on `DashboardViewModel`, so the UI
+//  here only formats and lays out — no business logic.
+//
+
+import Charts
+import SwiftUI
+
+struct DashboardView: View {
+    @Environment(\.repositories) private var repositories
+
+    @State private var viewModel: DashboardViewModel?
+    @State private var isPresentingNewTransaction: Bool = false
+
+    var body: some View {
+        NavigationStack {
+            ZStack(alignment: .bottomTrailing) {
+                content
+                floatingAddButton
+            }
+            .background(Color.lanaBackground)
+            .navigationTitle("Overview")
+            .navigationBarTitleDisplayMode(.large)
+            .task {
+                if viewModel == nil, let repositories {
+                    viewModel = DashboardViewModel(repositories: repositories)
+                }
+                await viewModel?.reload()
+            }
+            .refreshable { await viewModel?.reload() }
+            .sheet(isPresented: $isPresentingNewTransaction, onDismiss: {
+                Task { await viewModel?.reload() }
+            }) {
+                if let repositories {
+                    TransactionFormView(mode: .create, repositories: repositories)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if let viewModel {
+            ScrollView {
+                VStack(spacing: LanaSpacing.lg) {
+                    balanceHeader(viewModel: viewModel)
+                    monthCard(viewModel: viewModel)
+                    spendingChartCard(viewModel: viewModel)
+                    topCategoriesCard(viewModel: viewModel)
+                }
+                .padding(.horizontal, LanaSpacing.lg)
+                .padding(.top, LanaSpacing.md)
+                .padding(.bottom, 96)
+            }
+        } else {
+            LoadingView()
+        }
+    }
+
+    // MARK: - Sections
+
+    private func balanceHeader(viewModel: DashboardViewModel) -> some View {
+        let formatter = CurrencyFormatter(
+            currencyCode: viewModel.displayCurrencyCode,
+            locale: .current
+        )
+        return Card {
+            VStack(alignment: .leading, spacing: LanaSpacing.sm) {
+                Text("Total balance")
+                    .font(.lanaSubheadline)
+                    .foregroundStyle(Color.lanaSecondaryText)
+                Text(verbatim: formatter.compactString(from: viewModel.totalBalance))
+                    .font(.lanaAmountHero)
+                    .foregroundStyle(Color.lanaPrimaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                deltaLine(net: viewModel.monthNet, formatter: formatter)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func deltaLine(net: Decimal, formatter: CurrencyFormatter) -> some View {
+        let isPositive = net >= 0
+        let symbol = isPositive ? "arrow.up.right" : "arrow.down.right"
+        let color: Color = isPositive ? .lanaIncome : .lanaExpense
+        let text = formatter.string(from: abs(net))
+        return HStack(spacing: LanaSpacing.xs) {
+            Image(systemName: symbol)
+                .font(.caption.weight(.semibold))
+            Text(verbatim: text)
+                .font(.lanaSubheadlineEmphasis)
+            Text("month to date")
+                .font(.lanaSubheadline)
+                .foregroundStyle(Color.lanaSecondaryText)
+        }
+        .foregroundStyle(color)
+    }
+
+    private func monthCard(viewModel: DashboardViewModel) -> some View {
+        let formatter = CurrencyFormatter(
+            currencyCode: viewModel.displayCurrencyCode,
+            locale: .current
+        )
+        return Card {
+            VStack(spacing: LanaSpacing.md) {
+                HStack {
+                    Text("This month")
+                        .font(.lanaHeadline)
+                        .foregroundStyle(Color.lanaPrimaryText)
+                    Spacer()
+                }
+
+                HStack(spacing: LanaSpacing.lg) {
+                    monthStat(
+                        title: "Income",
+                        amount: viewModel.monthIncome,
+                        kind: .income,
+                        formatter: formatter
+                    )
+                    Divider().frame(height: 36)
+                    monthStat(
+                        title: "Spent",
+                        amount: viewModel.monthExpense,
+                        kind: .expense,
+                        formatter: formatter
+                    )
+                    Divider().frame(height: 36)
+                    monthStat(
+                        title: "Net",
+                        amount: viewModel.monthNet,
+                        kind: viewModel.monthNet >= 0 ? .income : .expense,
+                        formatter: formatter
+                    )
+                }
+            }
+        }
+    }
+
+    private func monthStat(
+        title: LocalizedStringKey,
+        amount: Decimal,
+        kind: AmountText.Kind,
+        formatter: CurrencyFormatter
+    ) -> some View {
+        VStack(alignment: .leading, spacing: LanaSpacing.xxs) {
+            Text(title)
+                .font(.lanaCaption)
+                .foregroundStyle(Color.lanaSecondaryText)
+            AmountText(
+                amount: amount,
+                kind: kind,
+                formatter: formatter,
+                size: .small,
+                showSign: false
+            )
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func spendingChartCard(viewModel: DashboardViewModel) -> some View {
+        Card {
+            VStack(alignment: .leading, spacing: LanaSpacing.md) {
+                Text("Daily spending")
+                    .font(.lanaHeadline)
+                    .foregroundStyle(Color.lanaPrimaryText)
+
+                if viewModel.dailyExpenses.allSatisfy({ $0.amount == 0 }) {
+                    chartEmptyState
+                } else {
+                    Chart(viewModel.dailyExpenses) { entry in
+                        BarMark(
+                            x: .value("Day", entry.day, unit: .day),
+                            y: .value("Amount", NSDecimalNumber(decimal: entry.amount).doubleValue)
+                        )
+                        .foregroundStyle(Color.lanaAccent)
+                        .cornerRadius(LanaRadius.sm)
+                    }
+                    .frame(height: 160)
+                    .chartXAxis {
+                        AxisMarks(values: .stride(by: .day, count: 5)) { value in
+                            AxisValueLabel(format: .dateTime.day(), centered: true)
+                            AxisGridLine()
+                        }
+                    }
+                    .chartYAxis {
+                        AxisMarks(position: .leading, values: .automatic(desiredCount: 3))
+                    }
+                }
+            }
+        }
+    }
+
+    private var chartEmptyState: some View {
+        HStack {
+            Spacer()
+            Text("No spending recorded yet this month.")
+                .font(.lanaSubheadline)
+                .foregroundStyle(Color.lanaSecondaryText)
+                .multilineTextAlignment(.center)
+            Spacer()
+        }
+        .frame(height: 160)
+    }
+
+    private func topCategoriesCard(viewModel: DashboardViewModel) -> some View {
+        let formatter = CurrencyFormatter(
+            currencyCode: viewModel.displayCurrencyCode,
+            locale: .current
+        )
+        return Card {
+            VStack(alignment: .leading, spacing: LanaSpacing.md) {
+                Text("Top categories")
+                    .font(.lanaHeadline)
+                    .foregroundStyle(Color.lanaPrimaryText)
+
+                if viewModel.topCategories.isEmpty {
+                    Text("Categorized expenses will show up here.")
+                        .font(.lanaSubheadline)
+                        .foregroundStyle(Color.lanaSecondaryText)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    HStack(alignment: .top, spacing: LanaSpacing.lg) {
+                        donut(viewModel.topCategories)
+                            .frame(width: 120, height: 120)
+                        legend(viewModel.topCategories, formatter: formatter)
+                    }
+                }
+            }
+        }
+    }
+
+    private func donut(_ categories: [DashboardViewModel.CategoryTotal]) -> some View {
+        Chart(categories) { category in
+            SectorMark(
+                angle: .value("Amount", NSDecimalNumber(decimal: category.amount).doubleValue),
+                innerRadius: .ratio(0.62),
+                angularInset: 1.5
+            )
+            .cornerRadius(LanaRadius.sm)
+            .foregroundStyle(Color.lanaHex(category.colorHex))
+        }
+    }
+
+    private func legend(
+        _ categories: [DashboardViewModel.CategoryTotal],
+        formatter: CurrencyFormatter
+    ) -> some View {
+        VStack(alignment: .leading, spacing: LanaSpacing.sm) {
+            ForEach(categories) { category in
+                HStack(spacing: LanaSpacing.sm) {
+                    Circle()
+                        .fill(Color.lanaHex(category.colorHex))
+                        .frame(width: 10, height: 10)
+                    Text(verbatim: category.name)
+                        .font(.lanaCaption)
+                        .foregroundStyle(Color.lanaPrimaryText)
+                        .lineLimit(1)
+                    Spacer(minLength: LanaSpacing.xs)
+                    Text(verbatim: formatter.compactString(from: category.amount))
+                        .font(.lanaCaptionEmphasis)
+                        .foregroundStyle(Color.lanaSecondaryText)
+                }
+            }
+        }
+    }
+
+    private var floatingAddButton: some View {
+        Button {
+            HapticManager.shared.impact(.medium)
+            isPresentingNewTransaction = true
+        } label: {
+            Image(systemName: "plus")
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 60, height: 60)
+                .background {
+                    Circle()
+                        .fill(Color.lanaAccent)
+                        .shadow(color: .black.opacity(0.2), radius: 12, x: 0, y: 6)
+                }
+        }
+        .buttonStyle(.plain)
+        .padding(LanaSpacing.xl)
+    }
+}
