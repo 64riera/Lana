@@ -1,0 +1,81 @@
+# SwiftFormat config para Lana
+# Instalar: brew install swiftformat
+# Correr:   swiftformat .
+
+--swiftversion 6.0
+--exclude Lana/Lana.xcodeproj,Lana/Lana/Assets.xcassets,**/.build,**/DerivedData
+
+# Estilo
+--indent 4
+--maxwidth 140
+--wraparguments before-first
+--wrapparameters before-first
+--wrapcollections before-first
+--closingparen balanced
+--commas inline
+--trimwhitespace always
+--semicolons never
+--linebreaks lf
+--header strip
+
+# Reglas
+--rules \
+anyObjectProtocol,\
+blankLinesAroundMark,\
+blankLinesAtEndOfScope,\
+blankLinesAtStartOfScope,\
+blankLinesBetweenScopes,\
+braces,\
+consecutiveBlankLines,\
+consecutiveSpaces,\
+duplicateImports,\
+elseOnSameLine,\
+emptyBraces,\
+hoistPatternLet,\
+indent,\
+isEmpty,\
+leadingDelimiters,\
+linebreakAtEndOfFile,\
+modifierOrder,\
+numberFormatting,\
+preferKeyPath,\
+redundantBackticks,\
+redundantBreak,\
+redundantExtensionACL,\
+redundantFileprivate,\
+redundantGet,\
+redundantInit,\
+redundantLet,\
+redundantNilInit,\
+redundantObjc,\
+redundantParens,\
+redundantPattern,\
+redundantRawValues,\
+redundantReturn,\
+redundantSelf,\
+redundantType,\
+redundantVoidReturnType,\
+semicolons,\
+sortedImports,\
+spaceAroundBraces,\
+spaceAroundBrackets,\
+spaceAroundComments,\
+spaceAroundGenerics,\
+spaceAroundOperators,\
+spaceAroundParens,\
+spaceInsideBraces,\
+spaceInsideBrackets,\
+spaceInsideComments,\
+spaceInsideGenerics,\
+spaceInsideParens,\
+strongOutlets,\
+todos,\
+trailingClosures,\
+trailingCommas,\
+trailingSpace,\
+typeSugar,\
+unusedArguments,\
+void,\
+wrap,\
+wrapArguments,\
+wrapMultilineStatementBraces
