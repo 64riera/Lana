@@ -18,6 +18,8 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @Environment(\.repositories) private var repositories
+
     var body: some View {
         TabView {
             Tab("Overview", systemImage: "chart.pie.fill") {
@@ -26,8 +28,19 @@ struct MainTabView: View {
             Tab("Transactions", systemImage: "list.bullet.rectangle.portrait.fill") {
                 TransactionsListView()
             }
+            Tab("Recurring", systemImage: "repeat") {
+                RecurringListView()
+            }
         }
         .tint(Color.lanaAccent)
+        // Materialize any past-due recurring transactions on every
+        // app activation. Idempotent — does nothing when nothing is
+        // due. Runs as a fire-and-forget task so it never blocks UI.
+        .task {
+            guard let repositories else { return }
+            let runner = RecurrenceEngineRunner(repositories: repositories)
+            await runner.run()
+        }
     }
 }
 

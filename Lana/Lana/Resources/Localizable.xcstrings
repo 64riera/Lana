@@ -600,6 +600,230 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Total balance" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Saldo total" } }
       }
+    },
+    "%d days before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%d days before" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%d días antes" } }
+      }
+    },
+    "1 day before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "1 day before" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "1 día antes" } }
+      }
+    },
+    "Active" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activos" } }
+      }
+    },
+    "A local notification fires the chosen number of days before the next due date. Set to 0 to disable." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "A local notification fires the chosen number of days before the next due date. Set to 0 to disable." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Una notificación local se dispara el número de días seleccionado antes de la próxima fecha. Pon 0 para desactivarla." } }
+      }
+    },
+    "Add templates for rent, subscriptions, salary or anything that repeats." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add templates for rent, subscriptions, salary or anything that repeats." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Agrega plantillas para renta, suscripciones, sueldo o lo que se repita." } }
+      }
+    },
+    "Amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Amount" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Monto" } }
+      }
+    },
+    "Biweekly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Biweekly" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Quincenal" } }
+      }
+    },
+    "Category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Category" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Categoría" } }
+      }
+    },
+    "Charge tomorrow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ is due tomorrow." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ se cobra mañana." } }
+      }
+    },
+    "Daily" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Diario" } }
+      }
+    },
+    "Delete template" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete template" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminar plantilla" } }
+      }
+    },
+    "Delete this template?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete this template?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Eliminar esta plantilla?" } }
+      }
+    },
+    "Details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Details" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detalles" } }
+      }
+    },
+    "Edit recurring" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit recurring" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Editar recurrente" } }
+      }
+    },
+    "Frequency" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Frequency" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Frecuencia" } }
+      }
+    },
+    "Monthly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Monthly" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Mensual" } }
+      }
+    },
+    "Monthly baseline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Monthly baseline" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Línea base mensual" } }
+      }
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Name" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre" } }
+      }
+    },
+    "Next" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Próx." } }
+      }
+    },
+    "Next due" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next due" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Próxima fecha" } }
+      }
+    },
+    "New recurring" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New recurring" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nueva recurrente" } }
+      }
+    },
+    "No categories available for this type." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No categories available for this type." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No hay categorías disponibles para este tipo." } }
+      }
+    },
+    "No recurring transactions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No recurring transactions" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin transacciones recurrentes" } }
+      }
+    },
+    "Off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Off" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desactivado" } }
+      }
+    },
+    "Paused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Paused" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pausado" } }
+      }
+    },
+    "Paused templates do not generate new transactions until resumed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Paused templates do not generate new transactions until resumed." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las plantillas pausadas no generan nuevas transacciones hasta reanudarlas." } }
+      }
+    },
+    "Recurring" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recurring" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Recurrentes" } }
+      }
+    },
+    "Reminder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reminder" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Recordatorio" } }
+      }
+    },
+    "Remind me" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remind me" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Recordarme" } }
+      }
+    },
+    "Schedule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Schedule" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Calendario" } }
+      }
+    },
+    "Weekly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Weekly" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Semanal" } }
+      }
+    },
+    "Yearly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yearly" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Anual" } }
+      }
     }
   },
   "version" : "1.0"
