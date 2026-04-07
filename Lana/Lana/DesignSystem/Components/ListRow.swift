@@ -69,11 +69,23 @@ struct ListRow<Leading: View, Trailing: View>: View {
     }
 }
 
-// MARK: - Localized string convenience inits
+// MARK: - Convenience init pattern
 //
-// These overloads accept `LocalizedStringKey` for static UI labels.
-// String literals at the call site bind to this overload because the
-// non-generic parameter type beats the generic `StringProtocol` one.
+// Each generic constraint set (full / no leading / both empty) gets a
+// pair of convenience inits:
+//
+//   - `init(_ titleKey: LocalizedStringKey, ...)` for static UI labels.
+//     A string literal at the call site auto-localizes via the catalog.
+//   - `init<S: StringProtocol>(verbatim title: S, ...)` for dynamic
+//     data (merchant names, user-typed labels) that must NOT be
+//     localized. The `verbatim` argument label keeps intent explicit.
+//
+// All convenience inits chain into the canonical `init(title: Text,
+// ...)` so the body code never branches on the input type. The
+// duplication is unavoidable: Swift cannot share an init across
+// different `where` clauses on the type's generic parameters.
+
+// MARK: - Localized string convenience inits
 
 extension ListRow {
     init(

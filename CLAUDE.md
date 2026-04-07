@@ -74,6 +74,22 @@ Lana is built for international distribution (Americas + Europe). The two non-ne
 5. If a technical decision is unclear, propose 2–3 options before implementing rather than picking silently.
 6. The product positions itself against polished competitors (Copilot Money, Monarch, Linear-level minimalism) — quality over speed.
 
+## Code quality (DRY / SOLID / clarity)
+
+Pragmatic, not dogmatic. The goal is readable code that is easy to change, not perfect adherence to a textbook.
+
+1. **DRY threshold**: extract a helper / modifier / function when you see the **third** occurrence of a pattern, not earlier. Two is coincidence, three is a pattern. Premature DRY is worse than duplication — the wrong abstraction is harder to undo than two copies of a function.
+2. **Single Responsibility per type**: each `struct`, `class`, `enum` should have one reason to change. File-level SRP is looser — keep tightly related types together when they evolve together (see `Telemetry.swift`, which holds both `TelemetryClient` and `CrashReporter` because they ship as one observability layer).
+3. **Open/Closed via composition**: extend behavior with new types, view modifiers, and convenience inits — not by editing existing ones. The dual-init pattern in `ListRow` / `EmptyState` / `LoadingView` / `SectionHeader` is the canonical example.
+4. **Interface Segregation**: keep protocols narrow. ≤ 5 methods is a healthy smell-test. If a protocol has groups of unrelated methods, split it.
+5. **Dependency Inversion only where substitution matters**: protocols belong to things with multiple real implementations (`Repository` for Local↔Cloud, telemetry sinks for Sentry/TelemetryDeck/Noop). Do not protocol-wrap value types like formatters or pure helpers — that's protocol-spam.
+6. **No premature abstraction**: never introduce a base class / protocol / generic for "future flexibility". Wait for the second concrete need, then refactor with full information.
+7. **Magic numbers go in design tokens**, not inline. If you write a number in a view body that isn't 0 or 1, you owe an entry in `LanaSpacing` / `LanaRadius` / `LanaStroke` / `LanaOpacity` / `LanaSize` (all in `DesignSystem/Spacing.swift`). Standard press feel lives in `lanaPressFeedback` (`DesignSystem/ViewModifiers/PressFeedback.swift`).
+8. **Function size**: aim for ≤ 30 lines per function body, ≤ 200 lines per type. Heuristics, not hard limits — long is fine if the function is straight-line and obvious.
+9. **Naming**: clear over clever. Spell out names. `tx` is bad, `transaction` is good. The `lanaXxx` prefix on design tokens makes them findable from anywhere via autocomplete.
+10. **Comments explain *why***. Code explains *how*. Delete a comment if it just restates the next line. Keep a comment if it captures intent, a tradeoff, a non-obvious constraint, or a TODO with context.
+11. **No protocol-spam for testing**: adding a protocol "in case we want to mock it" is the #1 architectural smell. Mock at the SwiftUI environment level or with an in-memory implementation; don't add abstraction layers for tests alone.
+
 ## Build / verify
 
 ```sh

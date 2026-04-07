@@ -43,7 +43,7 @@ struct CategoryIcon: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(tint.opacity(0.18))
+                .fill(tint.opacity(LanaOpacity.iconBackground))
 
             Image(systemName: symbol)
                 .font(.system(size: size.symbolSize, weight: .semibold))

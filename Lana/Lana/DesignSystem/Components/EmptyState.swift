@@ -46,7 +46,7 @@ struct EmptyState: View {
         VStack(spacing: LanaSpacing.lg) {
             Image(systemName: symbol)
                 .font(.system(size: 56, weight: .regular))
-                .foregroundStyle(Color.lanaAccent.opacity(0.6))
+                .foregroundStyle(Color.lanaAccent.opacity(LanaOpacity.symbolHero))
                 .symbolRenderingMode(.hierarchical)
 
             VStack(spacing: LanaSpacing.sm) {

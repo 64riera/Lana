@@ -73,3 +73,25 @@ enum LanaShadow {
         return (Color.black.opacity(opacity), 12, 0, 4)
     }
 }
+
+enum LanaOpacity {
+    /// Disabled state (buttons, controls).
+    static let disabled: Double = 0.4
+    /// Press state — slightly dimmed.
+    static let pressed: Double = 0.9
+    /// Press state — slightly scaled down.
+    static let pressedScale: CGFloat = 0.97
+    /// Soft tint background (secondary buttons, badges, chips).
+    static let subtleTint: Double = 0.12
+    /// Tinted icon container (CategoryIcon background disc).
+    static let iconBackground: Double = 0.18
+    /// Hero illustration / large symbol (EmptyState).
+    static let symbolHero: Double = 0.6
+}
+
+enum LanaSize {
+    /// Apple HIG minimum recommended hit target.
+    static let minTouchTarget: CGFloat = 44
+    /// Comfortable button height (above HIG min for ergonomics).
+    static let buttonHeight: CGFloat = 52
+}

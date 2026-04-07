@@ -4,6 +4,13 @@
 //
 //  Telemetry layer placeholder.
 //
+//  This file groups `TelemetryClient` and `CrashReporter` together on
+//  purpose: both protocols belong to the same observability concern
+//  and they evolve together (when we wire a real SDK we will swap
+//  both no-ops at the same call site in `LanaApp`). File-level SRP is
+//  "one reason to change" — these change together — so they share a
+//  file. Each protocol is independently narrow (ISP).
+//
 //  Per the master plan:
 //   - Analytics: TelemetryDeck or PostHog (privacy-friendly).
 //   - Crash reporting: Sentry.

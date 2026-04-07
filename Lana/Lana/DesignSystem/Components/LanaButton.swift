@@ -3,14 +3,13 @@
 //  Lana
 //
 //  Primary and secondary button styles. Implemented as `ButtonStyle`
-//  (the SwiftUI-idiomatic way) so that any `Button` can adopt them
-//  with `.buttonStyle(.lanaPrimary)`.
+//  (the SwiftUI-idiomatic way) so any `Button` can adopt them with
+//  `.buttonStyle(.lanaPrimary)`.
 //
-//  Both styles:
-//   - fire haptics on press
-//   - react visually to press (scale + opacity)
-//   - respect the `Environment.isEnabled` state
-//   - support an optional SF Symbol icon as prefix via `Label`
+//  Both styles share the same layout shell and the same press feel
+//  (delegated to `lanaPressFeedback`). They differ only in foreground
+//  color and background fill — captured by a small private helper
+//  modifier so each style body stays declarative and short.
 //
 
 import SwiftUI
@@ -26,24 +25,15 @@ struct LanaPrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.lanaBodyEmphasis)
-            .foregroundStyle(Color.white)
-            .padding(.horizontal, LanaSpacing.xl)
-            .padding(.vertical, LanaSpacing.md)
-            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: 52)
-            .background {
-                RoundedRectangle(cornerRadius: LanaRadius.lg, style: .continuous)
-                    .fill(Color.lanaAccent)
-                    .opacity(isEnabled ? 1 : 0.4)
-            }
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.9 : 1)
-            .animation(LanaAnimation.snappy, value: configuration.isPressed)
-            .onChange(of: configuration.isPressed) { _, isPressed in
-                if isPressed {
-                    HapticManager.shared.impact(.light)
-                }
-            }
+            .modifier(
+                LanaButtonShell(
+                    foreground: .white,
+                    background: AnyShapeStyle(Color.lanaAccent),
+                    fullWidth: fullWidth,
+                    isEnabled: isEnabled
+                )
+            )
+            .lanaPressFeedback(isPressed: configuration.isPressed)
     }
 }
 
@@ -58,24 +48,46 @@ struct LanaSecondaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .modifier(
+                LanaButtonShell(
+                    foreground: Color.lanaAccent,
+                    background: AnyShapeStyle(Color.lanaAccent.opacity(LanaOpacity.subtleTint)),
+                    fullWidth: fullWidth,
+                    isEnabled: isEnabled
+                )
+            )
+            .lanaPressFeedback(isPressed: configuration.isPressed)
+    }
+}
+
+// MARK: - Shared shell
+//
+// Captures the layout and disabled-state logic that both Lana button
+// styles share. Differing parameters (foreground / background) are
+// passed in. Anything that should feel identical across every button
+// — padding, font, height, disabled fade — lives here.
+
+private struct LanaButtonShell: ViewModifier {
+    let foreground: Color
+    let background: AnyShapeStyle
+    let fullWidth: Bool
+    let isEnabled: Bool
+
+    func body(content: Content) -> some View {
+        content
             .font(.lanaBodyEmphasis)
-            .foregroundStyle(Color.lanaAccent)
+            .foregroundStyle(foreground)
             .padding(.horizontal, LanaSpacing.xl)
             .padding(.vertical, LanaSpacing.md)
-            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: 52)
+            .frame(
+                maxWidth: fullWidth ? .infinity : nil,
+                minHeight: LanaSize.buttonHeight
+            )
             .background {
                 RoundedRectangle(cornerRadius: LanaRadius.lg, style: .continuous)
-                    .fill(Color.lanaAccent.opacity(0.12))
+                    .fill(background)
             }
-            .opacity(isEnabled ? 1 : 0.4)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.9 : 1)
-            .animation(LanaAnimation.snappy, value: configuration.isPressed)
-            .onChange(of: configuration.isPressed) { _, isPressed in
-                if isPressed {
-                    HapticManager.shared.impact(.light)
-                }
-            }
+            .opacity(isEnabled ? 1 : LanaOpacity.disabled)
     }
 }
 
