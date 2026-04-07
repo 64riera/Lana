@@ -187,6 +187,209 @@
           }
         }
       }
+    },
+    "Account name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account name" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre de la cuenta" } }
+      }
+    },
+    "Argentine peso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Argentine peso" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Peso argentino" } }
+      }
+    },
+    "Brazilian real" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Brazilian real" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Real brasileño" } }
+      }
+    },
+    "British pound" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "British pound" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Libra esterlina" } }
+      }
+    },
+    "Budget with intent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Budget with intent" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Presupuesta con intención" } }
+      }
+    },
+    "Canadian dollar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Canadian dollar" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dólar canadiense" } }
+      }
+    },
+    "Capture every income and expense in seconds. No spreadsheets, no friction." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Capture every income and expense in seconds. No spreadsheets, no friction." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Captura cada ingreso y gasto en segundos. Sin hojas de cálculo ni fricción." } }
+      }
+    },
+    "Cash" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cash" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Efectivo" } }
+      }
+    },
+    "Chilean peso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chilean peso" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Peso chileno" } }
+      }
+    },
+    "Choose your currency" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose your currency" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige tu moneda" } }
+      }
+    },
+    "Colombian peso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Colombian peso" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Peso colombiano" } }
+      }
+    },
+    "Euro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Euro" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Euro" } }
+      }
+    },
+    "Get started" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Get started" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Comenzar" } }
+      }
+    },
+    "Japanese yen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Japanese yen" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Yen japonés" } }
+      }
+    },
+    "Mexican peso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Mexican peso" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Peso mexicano" } }
+      }
+    },
+    "Peruvian sol" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Peruvian sol" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sol peruano" } }
+      }
+    },
+    "Reach your goals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reach your goals" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alcanza tus metas" } }
+      }
+    },
+    "Save for a trip, an emergency fund, or paying off a card. Track progress every day." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save for a trip, an emergency fund, or paying off a card. Track progress every day." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ahorra para un viaje, un fondo de emergencia o liquidar una tarjeta. Sigue tu avance cada día." } }
+      }
+    },
+    "Set monthly limits per category and see at a glance where your money is going." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Set monthly limits per category and see at a glance where your money is going." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Define límites mensuales por categoría y ve de un vistazo a dónde se va tu dinero." } }
+      }
+    },
+    "Starting balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Starting balance" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Saldo inicial" } }
+      }
+    },
+    "Swiss franc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Swiss franc" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Franco suizo" } }
+      }
+    },
+    "This is what's in this account right now. You can edit it later." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This is what's in this account right now. You can edit it later." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esto es lo que tienes en esta cuenta ahora mismo. Puedes editarlo después." } }
+      }
+    },
+    "Track every peso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Track every peso" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Controla cada peso" } }
+      }
+    },
+    "US dollar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "US dollar" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Dólar estadounidense" } }
+      }
+    },
+    "We added a cash wallet to start. Adjust it to match what you have today." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "We added a cash wallet to start. Adjust it to match what you have today." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Agregamos una cartera de efectivo para empezar. Ajústala a lo que tengas hoy." } }
+      }
+    },
+    "You can change this later in settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You can change this later in settings." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Puedes cambiarla más tarde en ajustes." } }
+      }
+    },
+    "Your data lives on your device. Sync across devices is opt-in and end-to-end." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your data lives on your device. Sync across devices is opt-in and end-to-end." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tus datos viven en tu dispositivo. La sincronización entre dispositivos es opcional y de extremo a extremo." } }
+      }
+    },
+    "Your first account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your first account" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tu primera cuenta" } }
+      }
+    },
+    "Yours, private by default" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Yours, private by default" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tuyos, privados por defecto" } }
+      }
     }
   },
   "version" : "1.0"

@@ -35,10 +35,10 @@ struct LanaApp: App {
             #if DEBUG
             // In DEBUG we wrap the app in a TabView with the design
             // system gallery as the second tab. RELEASE compiles
-            // straight to `ContentView`, no overhead, no extra symbols.
+            // straight to `RootView`, no overhead, no extra symbols.
             TabView {
                 Tab("App", systemImage: "app.fill") {
-                    ContentView()
+                    RootView()
                 }
                 Tab("DS", systemImage: "paintpalette.fill") {
                     ComponentGallery()
@@ -46,7 +46,7 @@ struct LanaApp: App {
             }
             .tint(Color.lanaAccent)
             #else
-            ContentView()
+            RootView()
                 .tint(Color.lanaAccent)
             #endif
         }
