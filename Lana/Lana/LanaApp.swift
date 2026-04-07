@@ -4,24 +4,31 @@
 //
 //  Created by Sergio Rivera on 06/04/26.
 //
+//  App entry point and composition root. This is the only place that
+//  knows how to wire concrete repository implementations to their
+//  protocols. Every feature reads the repositories from the
+//  environment, never instantiating SwiftData primitives directly.
+//
 
+import OSLog
 import SwiftData
 import SwiftUI
 
 @main
 struct LanaApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    /// SwiftData container that backs every persistent model.
+    /// Schema and configuration live in `ModelContainerFactory`.
+    let modelContainer: ModelContainer
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    /// Bag of repositories propagated through the environment.
+    let repositories: LanaRepositories
+
+    init() {
+        let container = ModelContainerFactory.makeProductionContainer()
+        Self.runSeederIfNeeded(in: container)
+        self.modelContainer = container
+        self.repositories = LanaRepositories(context: container.mainContext)
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -43,6 +50,21 @@ struct LanaApp: App {
                 .tint(Color.lanaAccent)
             #endif
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(modelContainer)
+        .environment(\.repositories, repositories)
+    }
+
+    // MARK: - First-launch seeding
+
+    /// Idempotent. Logs and continues on failure — seeding is
+    /// best-effort and the app is still usable without it.
+    private static func runSeederIfNeeded(in container: ModelContainer) {
+        let logger = Logger(subsystem: "sergio.Lana", category: "seeder")
+        do {
+            let seeder = LanaSeeder(context: container.mainContext)
+            try seeder.seedIfNeeded()
+        } catch {
+            logger.error("Seeding failed: \(String(describing: error), privacy: .public)")
+        }
     }
 }

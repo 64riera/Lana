@@ -4,63 +4,90 @@
 //
 //  Created by Sergio Rivera on 06/04/26.
 //
-//  ⚠️ Conscious tech debt (Fase 0):
-//  This view uses `@Query` directly against SwiftData, which violates
-//  the architecture's golden rule (views → ViewModel → Repository).
-//  It will be replaced in Fase 2 once the real models and repositories
-//  land. For now it stays so the app compiles and runs.
+//  Phase 2 placeholder. The first real production view is the
+//  Onboarding flow in Fase 3, which will replace this file entirely.
+//
+//  This view exists to give a visual sanity check that the app
+//  launches, the SwiftData container is wired up, the seeder ran,
+//  and the repositories are reachable from the environment. It does
+//  NOT violate the architecture rule — data access goes through a
+//  small `WelcomeViewModel` that consumes injected repositories,
+//  exactly the pattern every feature should follow.
 //
 
-import SwiftData
 import SwiftUI
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @Environment(\.repositories) private var repositories
+    @State private var viewModel = WelcomeViewModel()
 
     var body: some View {
-        NavigationStack {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
+        VStack(spacing: LanaSpacing.xl) {
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 72, weight: .regular))
+                .foregroundStyle(Color.lanaAccent)
+                .symbolRenderingMode(.hierarchical)
+
+            VStack(spacing: LanaSpacing.sm) {
+                Text(verbatim: "Lana")
+                    .font(.lanaDisplay)
+                    .foregroundStyle(Color.lanaPrimaryText)
+
+                Text(verbatim: "Phase 2 — data layer ready")
+                    .font(.lanaSubheadline)
+                    .foregroundStyle(Color.lanaSecondaryText)
             }
-            .navigationTitle("Lana")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
+
+            Card {
+                VStack(spacing: LanaSpacing.md) {
+                    statRow(label: "Categories seeded", value: viewModel.categoryCount)
+                    Divider()
+                    statRow(label: "Active accounts", value: viewModel.accountCount)
                 }
             }
+            .padding(.horizontal, LanaSpacing.xl)
         }
+        .padding(LanaSpacing.lg)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.lanaBackground)
+        .task { await viewModel.load(from: repositories) }
     }
 
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
+    private func statRow(label: String, value: Int) -> some View {
+        HStack {
+            Text(verbatim: label)
+                .font(.lanaSubheadline)
+                .foregroundStyle(Color.lanaSecondaryText)
+            Spacer()
+            Text(verbatim: "\(value)")
+                .font(.lanaBodyEmphasis)
+                .monospacedDigit()
+                .foregroundStyle(Color.lanaPrimaryText)
         }
     }
 }
 
-#Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+// MARK: - WelcomeViewModel
+//
+// Tiny @Observable view model. It only knows how to count things via
+// the injected repositories — no SwiftData types reach this layer.
+// When Onboarding lands in Fase 3 this whole file (view + view model)
+// gets replaced wholesale.
+
+@MainActor
+@Observable
+final class WelcomeViewModel {
+    private(set) var categoryCount: Int = 0
+    private(set) var accountCount: Int = 0
+
+    func load(from repositories: LanaRepositories?) async {
+        guard let repositories else { return }
+        do {
+            categoryCount = try await repositories.category.fetchAll().count
+            accountCount = try await repositories.account.fetchAll().count
+        } catch {
+            // Best-effort. The placeholder simply shows zeros if
+            // anything goes wrong; the unit tests cover correctness.
+        }
+    }
 }
