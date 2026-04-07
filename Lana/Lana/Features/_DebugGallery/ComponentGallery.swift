@@ -2,14 +2,18 @@
 //  ComponentGallery.swift
 //  Lana
 //
-//  Galería interna de design tokens y componentes. Solo se compila en
-//  builds DEBUG. Sirve para:
-//   - inspeccionar visualmente cada token y componente
-//   - validar dark mode con un toggle rápido
-//   - asegurar que cualquier cambio al sistema de diseño no rompe nada
+//  Internal gallery of design tokens and components. Compiled only in
+//  DEBUG builds. It exists to:
+//   - visually inspect every token and component
+//   - validate dark mode with a quick toggle
+//   - make sure any change to the design system breaks nothing
 //
-//  Cómo abrirla: en DEBUG, `LanaApp` muestra un `TabView` con esta
-//  galería como segunda pestaña. En RELEASE no existe.
+//  How to open it: in DEBUG, `LanaApp` shows a `TabView` with this
+//  gallery as the second tab. In RELEASE it does not exist.
+//
+//  All sample strings shown in this file use the `verbatim` initializer
+//  variants on purpose — the gallery is a developer tool, its content
+//  must NOT leak into `Localizable.xcstrings`.
 //
 
 #if DEBUG
@@ -43,7 +47,7 @@ struct ComponentGallery: View {
                     NavigationLink("CurrencyFormatter") { CurrencyFormatterGallery() }
                 }
             }
-            .navigationTitle("🎨 Lana DS")
+            .navigationTitle(Text(verbatim: "🎨 Lana DS"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -101,13 +105,13 @@ private struct ColorsGallery: View {
             }
             .padding(LanaSpacing.lg)
         }
-        .navigationTitle("Colors")
+        .navigationTitle(Text(verbatim: "Colors"))
         .background(Color.lanaGroupedBackground)
     }
 
     private func section(_ title: String, swatches: [Swatch]) -> some View {
         VStack(alignment: .leading, spacing: LanaSpacing.sm) {
-            Text(title.uppercased())
+            Text(verbatim: title.uppercased())
                 .font(.lanaCaptionEmphasis)
                 .foregroundStyle(Color.lanaSecondaryText)
 
@@ -121,7 +125,7 @@ private struct ColorsGallery: View {
                                     .stroke(Color.lanaSeparator, lineWidth: LanaStroke.hairline)
                             )
                             .frame(width: 56, height: 40)
-                        Text(swatch.name)
+                        Text(verbatim: swatch.name)
                             .font(.lanaSubheadline.monospaced())
                         Spacer()
                     }
@@ -171,9 +175,9 @@ private struct TypographyGallery: View {
                 VStack(alignment: .leading, spacing: LanaSpacing.md) {
                     ForEach(samples) { sample in
                         VStack(alignment: .leading, spacing: LanaSpacing.xxs) {
-                            Text("Pagaste $1,234 hoy")
+                            Text(verbatim: "You spent $1,234 today")
                                 .font(sample.font)
-                            Text(sample.name)
+                            Text(verbatim: sample.name)
                                 .font(.lanaCaption.monospaced())
                                 .foregroundStyle(Color.lanaTertiaryText)
                         }
@@ -183,14 +187,14 @@ private struct TypographyGallery: View {
                 Divider()
 
                 VStack(alignment: .leading, spacing: LanaSpacing.md) {
-                    Text("Amounts (monospaced digits)")
+                    Text(verbatim: "Amounts (monospaced digits)")
                         .font(.lanaCaptionEmphasis)
                         .foregroundStyle(Color.lanaSecondaryText)
                     ForEach(amounts) { sample in
                         VStack(alignment: .leading, spacing: LanaSpacing.xxs) {
-                            Text("$12,345.67")
+                            Text(verbatim: "$12,345.67")
                                 .font(sample.font)
-                            Text(sample.name)
+                            Text(verbatim: sample.name)
                                 .font(.lanaCaption.monospaced())
                                 .foregroundStyle(Color.lanaTertiaryText)
                         }
@@ -199,7 +203,7 @@ private struct TypographyGallery: View {
             }
             .padding(LanaSpacing.lg)
         }
-        .navigationTitle("Typography")
+        .navigationTitle(Text(verbatim: "Typography"))
         .background(Color.lanaBackground)
     }
 }
@@ -228,18 +232,18 @@ private struct SpacingGallery: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LanaSpacing.xl) {
                 VStack(alignment: .leading, spacing: LanaSpacing.sm) {
-                    Text("Spacing")
+                    Text(verbatim: "Spacing")
                         .font(.lanaCaptionEmphasis)
                         .foregroundStyle(Color.lanaSecondaryText)
                     ForEach(spacings, id: \.0) { name, value in
                         HStack(spacing: LanaSpacing.md) {
-                            Text(name)
+                            Text(verbatim: name)
                                 .font(.lanaSubheadline.monospaced())
                                 .frame(width: 50, alignment: .leading)
                             Rectangle()
                                 .fill(Color.lanaAccent)
                                 .frame(width: value, height: 16)
-                            Text("\(Int(value))pt")
+                            Text(verbatim: "\(Int(value))pt")
                                 .font(.lanaCaption.monospaced())
                                 .foregroundStyle(Color.lanaTertiaryText)
                             Spacer()
@@ -248,7 +252,7 @@ private struct SpacingGallery: View {
                 }
 
                 VStack(alignment: .leading, spacing: LanaSpacing.sm) {
-                    Text("Radius")
+                    Text(verbatim: "Radius")
                         .font(.lanaCaptionEmphasis)
                         .foregroundStyle(Color.lanaSecondaryText)
                     HStack(spacing: LanaSpacing.md) {
@@ -261,7 +265,7 @@ private struct SpacingGallery: View {
                                             .stroke(Color.lanaAccent, lineWidth: LanaStroke.thin)
                                     )
                                     .frame(width: 56, height: 56)
-                                Text(name)
+                                Text(verbatim: name)
                                     .font(.lanaCaption.monospaced())
                             }
                         }
@@ -270,7 +274,7 @@ private struct SpacingGallery: View {
             }
             .padding(LanaSpacing.lg)
         }
-        .navigationTitle("Spacing & Radius")
+        .navigationTitle(Text(verbatim: "Spacing & Radius"))
         .background(Color.lanaBackground)
     }
 }
@@ -283,34 +287,36 @@ private struct ButtonsGallery: View {
     var body: some View {
         ScrollView {
             VStack(spacing: LanaSpacing.lg) {
-                Toggle("Disabled", isOn: $disabled)
+                Toggle(isOn: $disabled) { Text(verbatim: "Disabled") }
                     .padding(.bottom, LanaSpacing.md)
 
-                Button("Agregar transacción") {}
+                Button { } label: { Text(verbatim: "Add transaction") }
                     .buttonStyle(.lanaPrimary)
 
-                Button {} label: {
-                    Label("Continuar", systemImage: "arrow.right")
+                Button { } label: {
+                    Label { Text(verbatim: "Continue") } icon: {
+                        Image(systemName: "arrow.right")
+                    }
                 }
                 .buttonStyle(.lanaPrimary)
 
-                Button("Cancelar") {}
+                Button { } label: { Text(verbatim: "Cancel") }
                     .buttonStyle(.lanaSecondary)
 
                 HStack(spacing: LanaSpacing.md) {
-                    Button("No") {}
+                    Button { } label: { Text(verbatim: "No") }
                         .buttonStyle(.lanaSecondary)
-                    Button("Sí, borrar") {}
+                    Button { } label: { Text(verbatim: "Yes, delete") }
                         .buttonStyle(.lanaPrimary)
                 }
 
-                Button("Compact") {}
+                Button { } label: { Text(verbatim: "Compact") }
                     .buttonStyle(.lanaPrimary(fullWidth: false))
             }
             .disabled(disabled)
             .padding(LanaSpacing.lg)
         }
-        .navigationTitle("Buttons")
+        .navigationTitle(Text(verbatim: "Buttons"))
         .background(Color.lanaBackground)
     }
 }
@@ -321,11 +327,11 @@ private struct CardGallery: View {
             VStack(spacing: LanaSpacing.lg) {
                 Card {
                     VStack(alignment: .leading, spacing: LanaSpacing.sm) {
-                        Text("Saldo total")
+                        Text(verbatim: "Total balance")
                             .font(.lanaSubheadline)
                             .foregroundStyle(Color.lanaSecondaryText)
                         AmountText(amount: 12_345.67, kind: .neutral, size: .hero)
-                        Text("+$240 vs mes anterior")
+                        Text(verbatim: "+$240 vs last month")
                             .font(.lanaCaption)
                             .foregroundStyle(Color.lanaIncome)
                     }
@@ -334,7 +340,7 @@ private struct CardGallery: View {
                 Card {
                     HStack {
                         VStack(alignment: .leading) {
-                            Text("Este mes")
+                            Text(verbatim: "This month")
                                 .font(.lanaCaptionEmphasis)
                                 .foregroundStyle(Color.lanaSecondaryText)
                             AmountText(amount: 8_240, kind: .expense, size: .large)
@@ -348,7 +354,7 @@ private struct CardGallery: View {
             }
             .padding(LanaSpacing.lg)
         }
-        .navigationTitle("Card")
+        .navigationTitle(Text(verbatim: "Card"))
         .background(Color.lanaBackground)
     }
 }
@@ -356,21 +362,21 @@ private struct CardGallery: View {
 private struct ListRowGallery: View {
     var body: some View {
         VStack(spacing: 0) {
-            ListRow(title: "Starbucks", subtitle: "Hoy · Café") {
+            ListRow(verbatim: "Starbucks", verbatimSubtitle: "Today · Coffee") {
                 CategoryIcon(symbol: "cup.and.saucer.fill", tint: .brown)
             } trailing: {
                 AmountText(amount: 85, kind: .expense, size: .small)
             }
             Divider().padding(.leading, 56)
 
-            ListRow(title: "Renta", subtitle: "1 abr · Vivienda") {
+            ListRow(verbatim: "Rent", verbatimSubtitle: "Apr 1 · Housing") {
                 CategoryIcon(symbol: "house.fill", tint: .blue)
             } trailing: {
                 AmountText(amount: 12_000, kind: .expense, size: .small)
             }
             Divider().padding(.leading, 56)
 
-            ListRow(title: "Sueldo", subtitle: "1 abr · Trabajo") {
+            ListRow(verbatim: "Salary", verbatimSubtitle: "Apr 1 · Work") {
                 CategoryIcon(symbol: "banknote.fill", tint: .green)
             } trailing: {
                 AmountText(amount: 25_000, kind: .income, size: .small)
@@ -378,7 +384,7 @@ private struct ListRowGallery: View {
             Spacer()
         }
         .padding(LanaSpacing.lg)
-        .navigationTitle("ListRow")
+        .navigationTitle(Text(verbatim: "ListRow"))
         .background(Color.lanaBackground)
     }
 }
@@ -387,20 +393,20 @@ private struct EmptyStateGallery: View {
     var body: some View {
         EmptyState(
             symbol: "tray",
-            title: "Sin transacciones",
-            message: "Cuando registres tu primer movimiento aparecerá aquí.",
-            actionTitle: "Agregar",
+            verbatimTitle: "No transactions",
+            verbatimMessage: "When you record your first movement it will show up here.",
+            verbatimActionTitle: "Add",
             action: {}
         )
-        .navigationTitle("EmptyState")
+        .navigationTitle(Text(verbatim: "EmptyState"))
         .background(Color.lanaBackground)
     }
 }
 
 private struct LoadingViewGallery: View {
     var body: some View {
-        LoadingView(message: "Sincronizando con iCloud…")
-            .navigationTitle("LoadingView")
+        LoadingView(verbatim: "Syncing with iCloud…")
+            .navigationTitle(Text(verbatim: "LoadingView"))
             .background(Color.lanaBackground)
     }
 }
@@ -408,11 +414,11 @@ private struct LoadingViewGallery: View {
 private struct SectionHeaderGallery: View {
     var body: some View {
         VStack(alignment: .leading, spacing: LanaSpacing.lg) {
-            SectionHeader(title: "Hoy")
-            SectionHeader(title: "Cuentas", actionTitle: "Ver todas", action: {})
+            SectionHeader(verbatim: "Today")
+            SectionHeader(verbatim: "Accounts", verbatimActionTitle: "See all", action: {})
             Spacer()
         }
-        .navigationTitle("SectionHeader")
+        .navigationTitle(Text(verbatim: "SectionHeader"))
         .background(Color.lanaBackground)
     }
 }
@@ -430,7 +436,7 @@ private struct AmountTextGallery: View {
                 AmountText(amount: 999.99, kind: .income, size: .medium, showSign: false)
 
                 Divider()
-                Text("Otras divisas")
+                Text(verbatim: "Other currencies")
                     .font(.lanaCaptionEmphasis)
                     .foregroundStyle(Color.lanaSecondaryText)
                 AmountText(amount: 199.99, kind: .neutral, formatter: .usd, size: .medium)
@@ -439,7 +445,7 @@ private struct AmountTextGallery: View {
             .frame(maxWidth: .infinity)
             .padding(LanaSpacing.lg)
         }
-        .navigationTitle("AmountText")
+        .navigationTitle(Text(verbatim: "AmountText"))
         .background(Color.lanaBackground)
     }
 }
@@ -461,7 +467,7 @@ private struct CategoryIconGallery: View {
             VStack(spacing: LanaSpacing.xl) {
                 ForEach([CategoryIcon.Size.small, .medium, .large], id: \.diameter) { size in
                     VStack(alignment: .leading, spacing: LanaSpacing.sm) {
-                        Text(label(for: size))
+                        Text(verbatim: label(for: size))
                             .font(.lanaCaptionEmphasis)
                             .foregroundStyle(Color.lanaSecondaryText)
                         HStack(spacing: LanaSpacing.md) {
@@ -474,7 +480,7 @@ private struct CategoryIconGallery: View {
             }
             .padding(LanaSpacing.lg)
         }
-        .navigationTitle("CategoryIcon")
+        .navigationTitle(Text(verbatim: "CategoryIcon"))
         .background(Color.lanaBackground)
     }
 
@@ -492,23 +498,31 @@ private struct CategoryIconGallery: View {
 private struct HapticsGallery: View {
     var body: some View {
         List {
-            Section("Impact") {
-                Button("Light") { HapticManager.shared.impact(.light) }
-                Button("Medium") { HapticManager.shared.impact(.medium) }
-                Button("Heavy") { HapticManager.shared.impact(.heavy) }
-                Button("Soft") { HapticManager.shared.impact(.soft) }
-                Button("Rigid") { HapticManager.shared.impact(.rigid) }
+            Section {
+                Button { HapticManager.shared.impact(.light) } label: { Text(verbatim: "Light") }
+                Button { HapticManager.shared.impact(.medium) } label: { Text(verbatim: "Medium") }
+                Button { HapticManager.shared.impact(.heavy) } label: { Text(verbatim: "Heavy") }
+                Button { HapticManager.shared.impact(.soft) } label: { Text(verbatim: "Soft") }
+                Button { HapticManager.shared.impact(.rigid) } label: { Text(verbatim: "Rigid") }
+            } header: {
+                Text(verbatim: "Impact")
             }
-            Section("Notification") {
-                Button("Success") { HapticManager.shared.success() }
-                Button("Warning") { HapticManager.shared.warning() }
-                Button("Error") { HapticManager.shared.error() }
+
+            Section {
+                Button { HapticManager.shared.success() } label: { Text(verbatim: "Success") }
+                Button { HapticManager.shared.warning() } label: { Text(verbatim: "Warning") }
+                Button { HapticManager.shared.error() } label: { Text(verbatim: "Error") }
+            } header: {
+                Text(verbatim: "Notification")
             }
-            Section("Selection") {
-                Button("Selection changed") { HapticManager.shared.selectionChanged() }
+
+            Section {
+                Button { HapticManager.shared.selectionChanged() } label: { Text(verbatim: "Selection changed") }
+            } header: {
+                Text(verbatim: "Selection")
             }
         }
-        .navigationTitle("Haptics")
+        .navigationTitle(Text(verbatim: "Haptics"))
     }
 }
 
@@ -517,39 +531,50 @@ private struct CurrencyFormatterGallery: View {
 
     var body: some View {
         List {
-            Section("MXN (es_MX)") {
+            Section {
                 ForEach(amounts, id: \.self) { amount in
                     HStack {
-                        Text("\(amount as NSDecimalNumber)")
+                        Text(verbatim: "\(amount as NSDecimalNumber)")
                             .font(.lanaCaption.monospaced())
                             .foregroundStyle(Color.lanaTertiaryText)
                         Spacer()
-                        Text(CurrencyFormatter.mxn.string(from: amount))
+                        Text(verbatim: CurrencyFormatter.mxn.string(from: amount))
                             .font(.lanaBody)
                     }
                 }
+            } header: {
+                Text(verbatim: "MXN (es_MX)")
             }
-            Section("USD (en_US)") {
+
+            Section {
                 ForEach(amounts, id: \.self) { amount in
                     HStack {
-                        Text("\(amount as NSDecimalNumber)")
+                        Text(verbatim: "\(amount as NSDecimalNumber)")
                             .font(.lanaCaption.monospaced())
                             .foregroundStyle(Color.lanaTertiaryText)
                         Spacer()
-                        Text(CurrencyFormatter.usd.string(from: amount))
+                        Text(verbatim: CurrencyFormatter.usd.string(from: amount))
                             .font(.lanaBody)
                     }
                 }
+            } header: {
+                Text(verbatim: "USD (en_US)")
             }
-            Section("Compact (sin .00 cuando es entero)") {
-                Text(CurrencyFormatter.mxn.compactString(from: 12_345))
-                Text(CurrencyFormatter.mxn.compactString(from: 12_345.67))
+
+            Section {
+                Text(verbatim: CurrencyFormatter.mxn.compactString(from: 12_345))
+                Text(verbatim: CurrencyFormatter.mxn.compactString(from: 12_345.67))
+            } header: {
+                Text(verbatim: "Compact (no .00 when whole)")
             }
-            Section("Redacted (modo ocultar montos)") {
-                Text(CurrencyFormatter.mxn.redactedString(from: 12_345.67))
+
+            Section {
+                Text(verbatim: CurrencyFormatter.mxn.redactedString(from: 12_345.67))
+            } header: {
+                Text(verbatim: "Redacted (hide-amounts mode)")
             }
         }
-        .navigationTitle("CurrencyFormatter")
+        .navigationTitle(Text(verbatim: "CurrencyFormatter"))
     }
 }
 

@@ -2,21 +2,21 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTD/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Push Notifications (recordatorios de gastos fijos, metas) -->
+	<!-- Push Notifications (recurring expense reminders, goal alerts) -->
 	<key>aps-environment</key>
 	<string>development</string>
 
-	<!-- Sign in with Apple (requerido para Premium) -->
+	<!-- Sign in with Apple (required for Premium) -->
 	<key>com.apple.developer.applesignin</key>
 	<array>
 		<string>Default</string>
 	</array>
 
 	<!--
-	  CloudKit (sync Premium).
-	  TODO: el container "iCloud.sergio.Lana" debe crearse en App Store Connect
-	  → CloudKit Console antes de poder hacer build firmado para device.
-	  Para simulator funciona en seco.
+	  CloudKit (Premium sync).
+	  TODO: the container "iCloud.sergio.Lana" must be created in App
+	  Store Connect → CloudKit Console before signing for device.
+	  In the simulator it works dry.
 	-->
 	<key>com.apple.developer.icloud-services</key>
 	<array>
@@ -28,9 +28,9 @@
 	</array>
 
 	<!--
-	  In-App Purchase no requiere entitlement adicional;
-	  basta con activar la capability "In-App Purchase" en App Store Connect
-	  para el bundle ID sergio.Lana antes de probar StoreKit en device.
+	  In-App Purchase requires no extra entitlement; just enable the
+	  "In-App Purchase" capability for bundle id sergio.Lana in App
+	  Store Connect before testing StoreKit on device.
 	-->
 </dict>
 </plist>

@@ -2,13 +2,13 @@
 //  CategoryIcon.swift
 //  Lana
 //
-//  Icono SF Symbol dentro de un círculo coloreado. Es la representación
-//  visual estándar de una `Category`.
+//  SF Symbol inside a tinted circle. This is the standard visual
+//  representation of a `Category`.
 //
-//  Tamaños:
-//   - small: filas de lista compactas
-//   - medium: filas estándar de transacciones (default)
-//   - large: hero / detalle de categoría
+//  Sizes:
+//   - small: compact list rows
+//   - medium: standard transaction rows (default)
+//   - large: hero / category detail
 //
 
 import SwiftUI

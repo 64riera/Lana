@@ -2,17 +2,23 @@
 //  LoadingView.swift
 //  Lana
 //
-//  Spinner centrado con mensaje opcional. Usar para estados de carga
-//  iniciales (sync con CloudKit, importación de transacciones).
+//  Centered spinner with an optional message. Use for initial loading
+//  states (CloudKit sync, transaction import).
 //
-//  Para acciones cortas dentro de un botón, prefiere mostrar el
-//  ProgressView inline en lugar del label del botón.
+//  For short in-button actions, prefer rendering the `ProgressView`
+//  inline as the button label rather than this full-screen view.
 //
 
 import SwiftUI
 
 struct LoadingView: View {
-    var message: String?
+    private let messageText: Text?
+
+    // MARK: - Canonical init
+
+    init(message: Text? = nil) {
+        self.messageText = message
+    }
 
     var body: some View {
         VStack(spacing: LanaSpacing.md) {
@@ -20,8 +26,8 @@ struct LoadingView: View {
                 .controlSize(.large)
                 .tint(Color.lanaAccent)
 
-            if let message {
-                Text(message)
+            if let messageText {
+                messageText
                     .font(.lanaSubheadline)
                     .foregroundStyle(Color.lanaSecondaryText)
                     .multilineTextAlignment(.center)
@@ -32,7 +38,23 @@ struct LoadingView: View {
     }
 }
 
+// MARK: - Localized convenience init
+
+extension LoadingView {
+    init(message: LocalizedStringKey) {
+        self.init(message: Text(message))
+    }
+}
+
+// MARK: - Verbatim convenience init
+
+extension LoadingView {
+    init<S: StringProtocol>(verbatim message: S) {
+        self.init(message: Text(message))
+    }
+}
+
 #Preview("Loading") {
-    LoadingView(message: "Sincronizando…")
+    LoadingView(message: "Syncing…")
         .background(Color.lanaBackground)
 }

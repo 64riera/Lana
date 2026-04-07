@@ -2,15 +2,15 @@
 //  AmountText.swift
 //  Lana
 //
-//  Renderiza un monto monetario con:
-//   - formateo automático según `CurrencyFormatter`
-//   - color semántico (income → verde, expense → rojo, neutral → texto)
-//   - signo `+` / `−` opcional para income/expense
-//   - tamaños predefinidos (`hero`, `large`, `medium`, `small`)
+//  Renders a monetary amount with:
+//   - automatic formatting via `CurrencyFormatter`
+//   - semantic color (income → green, expense → red, neutral → text)
+//   - optional `+` / `−` sign for income/expense
+//   - predefined sizes (`hero`, `large`, `medium`, `small`)
 //
-//  Es la única vista que las features deben usar para mostrar dinero.
-//  Centralizar aquí permite cambiar formato, signo, color o modo
-//  "ocultar" desde un solo lugar.
+//  This is the only view that features should use to display money.
+//  Centralizing here lets us change format, sign, color or "hide" mode
+//  from a single place.
 //
 
 import Foundation
@@ -55,8 +55,9 @@ struct AmountText: View {
     }
 
     private var displayString: String {
-        // El formatter ya pone signo `−` para negativos, pero queremos
-        // controlar también el `+` para income.
+        // The formatter already adds a `−` for negatives, but we want
+        // to control the `+` for income as well, so we always work
+        // against the absolute value and prepend the sign ourselves.
         let absoluteAmount = abs(amount)
         let formatted = compact
             ? formatter.compactString(from: absoluteAmount)

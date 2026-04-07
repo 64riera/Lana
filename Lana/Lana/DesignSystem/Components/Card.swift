@@ -2,20 +2,20 @@
 //  Card.swift
 //  Lana
 //
-//  Container con padding generoso, esquinas redondeadas y sombra sutil.
-//  Es la unidad básica de composición del dashboard y de varias listas.
+//  Container with generous padding, rounded corners and a subtle shadow.
+//  It is the basic composition unit for the dashboard and several lists.
 //
-//  Dos formas de uso:
+//  Two ways to use it:
 //
-//      Card {                              // como wrapper view
-//          Text("Hola")
+//      Card {                              // as a wrapper view
+//          Text("Hello")
 //      }
 //
-//      Text("Hola")                        // como modifier
+//      Text("Hello")                       // as a modifier
 //          .lanaCard()
 //
-//  Ambas producen el mismo resultado visual; usa la que sea más legible
-//  en cada call site.
+//  Both produce the same visual result; pick whichever reads better at
+//  the call site.
 //
 
 import SwiftUI
@@ -52,8 +52,8 @@ private struct CardSurfaceModifier: ViewModifier {
 }
 
 extension View {
-    /// Aplica el estilo de superficie de Card a cualquier vista.
-    /// El padding queda a tu criterio (no lo agrega este modifier).
+    /// Applies the Card surface style to any view. Padding is left to
+    /// the caller (this modifier does not add it).
     func lanaCard(padding: CGFloat = LanaSpacing.lg) -> some View {
         self
             .padding(padding)
@@ -66,7 +66,7 @@ extension View {
         VStack(spacing: LanaSpacing.lg) {
             Card {
                 VStack(alignment: .leading, spacing: LanaSpacing.sm) {
-                    Text("Saldo total")
+                    Text("Total balance")
                         .font(.lanaSubheadline)
                         .foregroundStyle(Color.lanaSecondaryText)
                     Text("$12,345.67")
@@ -76,7 +76,7 @@ extension View {
 
             Card {
                 HStack {
-                    Text("Una card más simple")
+                    Text("A simpler card")
                         .font(.lanaBody)
                     Spacer()
                     Image(systemName: "chevron.right")

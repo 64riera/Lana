@@ -2,22 +2,22 @@
 //  Typography.swift
 //  Lana
 //
-//  Sistema tipográfico. Todos los estilos son **Dynamic Type aware**:
-//  usan `Font.system(_:design:weight:)` con un text style base, así
-//  que escalan automáticamente con la preferencia de tamaño del usuario.
+//  Type system. Every style is **Dynamic Type aware**: it uses
+//  `Font.system(_:design:weight:)` with a base text style, so the size
+//  scales automatically with the user's preferred text size.
 //
-//  Convención:
-//   - `lanaDisplay` / `lanaTitle*` / `lanaHeadline` → encabezados (rounded).
-//   - `lanaBody*` / `lanaCallout` / `lanaSubheadline` → cuerpo (default).
-//   - `lanaFootnote` / `lanaCaption*` → metadatos, helpers.
-//   - `lanaAmount*` → números monetarios. Siempre `monospacedDigit()`
-//     para que las columnas de cifras queden alineadas perfectas.
+//  Convention:
+//   - `lanaDisplay` / `lanaTitle*` / `lanaHeadline` → headings (rounded).
+//   - `lanaBody*` / `lanaCallout` / `lanaSubheadline` → body (default).
+//   - `lanaFootnote` / `lanaCaption*` → metadata, helpers.
+//   - `lanaAmount*` → monetary numbers. Always `monospacedDigit()` so
+//     that columns of figures stay perfectly aligned.
 //
 
 import SwiftUI
 
 extension Font {
-    // MARK: - Encabezados (rounded, expresivos)
+    // MARK: - Headings (rounded, expressive)
 
     static let lanaDisplay = Font.system(.largeTitle, design: .rounded, weight: .bold)
     static let lanaTitle = Font.system(.title, design: .rounded, weight: .bold)
@@ -25,7 +25,7 @@ extension Font {
     static let lanaTitle3 = Font.system(.title3, design: .rounded, weight: .semibold)
     static let lanaHeadline = Font.system(.headline, design: .default, weight: .semibold)
 
-    // MARK: - Cuerpo
+    // MARK: - Body
 
     static let lanaBody = Font.system(.body, design: .default, weight: .regular)
     static let lanaBodyEmphasis = Font.system(.body, design: .default, weight: .medium)
@@ -33,28 +33,28 @@ extension Font {
     static let lanaSubheadline = Font.system(.subheadline, design: .default, weight: .regular)
     static let lanaSubheadlineEmphasis = Font.system(.subheadline, design: .default, weight: .semibold)
 
-    // MARK: - Detalles
+    // MARK: - Detail
 
     static let lanaFootnote = Font.system(.footnote, design: .default, weight: .regular)
     static let lanaCaption = Font.system(.caption, design: .default, weight: .regular)
     static let lanaCaptionEmphasis = Font.system(.caption, design: .default, weight: .semibold)
     static let lanaCaption2 = Font.system(.caption2, design: .default, weight: .regular)
 
-    // MARK: - Montos (números monetarios)
+    // MARK: - Amounts (monetary numbers)
 
-    /// Hero del dashboard: balance total.
+    /// Dashboard hero: total balance.
     static let lanaAmountHero = Font.system(.largeTitle, design: .rounded, weight: .bold)
         .monospacedDigit()
 
-    /// Tarjetas grandes: gasto del mes, ingreso del mes.
+    /// Large cards: spent this month, income this month.
     static let lanaAmountLarge = Font.system(.title, design: .rounded, weight: .semibold)
         .monospacedDigit()
 
-    /// Filas de transacciones, cards medianas.
+    /// Transaction rows, medium cards.
     static let lanaAmountMedium = Font.system(.title3, design: .rounded, weight: .semibold)
         .monospacedDigit()
 
-    /// Inline en texto y filas compactas.
+    /// Inline within text and compact rows.
     static let lanaAmountSmall = Font.system(.body, design: .rounded, weight: .medium)
         .monospacedDigit()
 }

@@ -2,72 +2,72 @@
 //  Spacing.swift
 //  Lana
 //
-//  Tokens de layout: espaciados, radios de borde, grosores de stroke y
-//  duraciones de animación. Todo en múltiplos de 4pt según el plan.
+//  Layout tokens: spacing, corner radii, stroke widths and animation
+//  durations. Everything is a multiple of 4pt as defined in the plan.
 //
-//  No uses números mágicos en las vistas — siempre `LanaSpacing.lg`,
-//  nunca `padding(16)`. Si necesitas un valor nuevo, agrégalo aquí
-//  primero y discute si tiene sentido como parte del sistema.
+//  Do not use magic numbers in views — always `LanaSpacing.lg`, never
+//  `padding(16)`. If you need a new value, add it here first and discuss
+//  whether it makes sense as part of the system.
 //
 
 import SwiftUI
 
 enum LanaSpacing {
-    /// 2pt — gaps mínimos entre iconos y texto pequeño.
+    /// 2pt — minimum gaps between icons and small text.
     static let xxs: CGFloat = 2
-    /// 4pt — separación entre elementos muy cercanos.
+    /// 4pt — separation between very close elements.
     static let xs: CGFloat = 4
-    /// 8pt — gap estándar dentro de un componente.
+    /// 8pt — standard gap inside a component.
     static let sm: CGFloat = 8
-    /// 12pt — gap entre elementos relacionados.
+    /// 12pt — gap between related elements.
     static let md: CGFloat = 12
-    /// 16pt — padding base de cards y filas.
+    /// 16pt — base padding for cards and rows.
     static let lg: CGFloat = 16
-    /// 24pt — separación entre secciones.
+    /// 24pt — separation between sections.
     static let xl: CGFloat = 24
-    /// 32pt — separación generosa entre bloques.
+    /// 32pt — generous separation between blocks.
     static let xxl: CGFloat = 32
-    /// 48pt — separadores de página completa.
+    /// 48pt — full-page separators.
     static let xxxl: CGFloat = 48
 }
 
 enum LanaRadius {
     /// 6pt — chips, badges.
     static let sm: CGFloat = 6
-    /// 10pt — botones secundarios, inputs.
+    /// 10pt — secondary buttons, inputs.
     static let md: CGFloat = 10
-    /// 14pt — botones primarios.
+    /// 14pt — primary buttons.
     static let lg: CGFloat = 14
     /// 16pt — cards (matching plan §5).
     static let card: CGFloat = 16
-    /// 20pt — sheets, modales.
+    /// 20pt — sheets, modals.
     static let xl: CGFloat = 20
-    /// Pill/redondeado total (para tags y botones de acción rápida).
+    /// Pill / fully rounded (used by tags and quick-action buttons).
     static let pill: CGFloat = 999
 }
 
 enum LanaStroke {
-    /// 0.5pt — separadores ultra finos.
+    /// 0.5pt — ultra-thin separators.
     static let hairline: CGFloat = 0.5
-    /// 1pt — bordes estándar.
+    /// 1pt — standard borders.
     static let thin: CGFloat = 1
-    /// 1.5pt — bordes énfasis.
+    /// 1.5pt — emphasis borders.
     static let regular: CGFloat = 1.5
-    /// 2pt — bordes activos / focus.
+    /// 2pt — active / focus borders.
     static let thick: CGFloat = 2
 }
 
 enum LanaAnimation {
-    /// Spring snappy para microinteracciones (toque de botón, swipe).
+    /// Snappy spring for microinteractions (button taps, swipes).
     static let snappy: Animation = .snappy(duration: 0.25, extraBounce: 0.05)
-    /// Spring suave para transiciones de pantalla.
+    /// Smooth spring for screen transitions.
     static let smooth: Animation = .smooth(duration: 0.35)
-    /// Para cambios sutiles (color, opacidad).
+    /// For subtle changes (color, opacity).
     static let subtle: Animation = .easeInOut(duration: 0.2)
 }
 
 enum LanaShadow {
-    /// Sombra sutil para cards en superficie.
+    /// Subtle shadow for cards floating on a surface.
     static func card(colorScheme: ColorScheme) -> (color: Color, radius: CGFloat, x: CGFloat, y: CGFloat) {
         let opacity: Double = colorScheme == .dark ? 0.4 : 0.06
         return (Color.black.opacity(opacity), 12, 0, 4)

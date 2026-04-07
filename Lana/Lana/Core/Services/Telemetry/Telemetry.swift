@@ -2,22 +2,22 @@
 //  Telemetry.swift
 //  Lana
 //
-//  Placeholder de la capa de telemetría.
+//  Telemetry layer placeholder.
 //
-//  En el plan maestro:
-//   - Analytics: TelemetryDeck o PostHog (privacy-friendly).
+//  Per the master plan:
+//   - Analytics: TelemetryDeck or PostHog (privacy-friendly).
 //   - Crash reporting: Sentry.
 //
-//  Aquí solo se define la *interfaz* y una implementación no-op.
-//  Cuando estemos listos para conectar SDKs reales:
-//   1. Agregar los packages SPM correspondientes desde Xcode.
-//   2. Crear `TelemetryDeckClient` / `SentryClient` que implementen
-//      `TelemetryClient` y `CrashReporter`.
-//   3. Inyectarlos en `LanaApp` reemplazando los `NoopTelemetryClient`
-//      y `NoopCrashReporter`.
+//  This file only defines the *interfaces* and a no-op implementation.
+//  When we are ready to wire real SDKs:
+//   1. Add the corresponding SPM packages from Xcode.
+//   2. Create `TelemetryDeckClient` / `SentryClient` types implementing
+//      `TelemetryClient` and `CrashReporter`.
+//   3. Inject them in `LanaApp` replacing `NoopTelemetryClient` and
+//      `NoopCrashReporter`.
 //
-//  Mantener la app contra protocolos (no contra SDKs concretos) nos
-//  permite mockear en tests y desactivar telemetría en debug.
+//  Coding the app against protocols (instead of concrete SDKs) lets us
+//  mock telemetry in tests and disable it in debug.
 //
 
 import Foundation

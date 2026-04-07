@@ -4,11 +4,11 @@
 //
 //  Created by Sergio Rivera on 06/04/26.
 //
-//  ⚠️ Deuda técnica consciente (Fase 0):
-//  Esta vista usa @Query directo contra SwiftData, lo cual viola la
-//  regla de oro de la arquitectura (vistas → ViewModel → Repository).
-//  Se reemplazará en Fase 2 cuando definamos los modelos reales y los
-//  repositorios. Por ahora se deja para que la app compile y corra.
+//  ⚠️ Conscious tech debt (Fase 0):
+//  This view uses `@Query` directly against SwiftData, which violates
+//  the architecture's golden rule (views → ViewModel → Repository).
+//  It will be replaced in Fase 2 once the real models and repositories
+//  land. For now it stays so the app compiles and runs.
 //
 
 import SwiftData

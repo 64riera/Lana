@@ -1,2 +1,3 @@
-// Placeholder de Features/Reports — la carpeta existe para reservar la estructura
-// definida en el plan. Se borra en cuanto llegue el primer archivo real.
+// Placeholder for Features/Reports — the folder exists to reserve the structure
+// defined in the plan. It will be deleted as soon as the first real
+// file lands.

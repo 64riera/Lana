@@ -26,9 +26,9 @@ struct LanaApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-            // En DEBUG envolvemos la app en un TabView con la galería del
-            // sistema de diseño como segunda pestaña. En RELEASE se compila
-            // directo a `ContentView`, sin overhead ni símbolos extras.
+            // In DEBUG we wrap the app in a TabView with the design
+            // system gallery as the second tab. RELEASE compiles
+            // straight to `ContentView`, no overhead, no extra symbols.
             TabView {
                 Tab("App", systemImage: "app.fill") {
                     ContentView()

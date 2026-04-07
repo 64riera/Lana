@@ -2,23 +2,23 @@
 //  LanaButton.swift
 //  Lana
 //
-//  Estilos de botón primario y secundario. Implementados como
-//  `ButtonStyle` (la forma idiomática de SwiftUI) para que cualquier
-//  `Button` los pueda adoptar con `.buttonStyle(.lanaPrimary)`.
+//  Primary and secondary button styles. Implemented as `ButtonStyle`
+//  (the SwiftUI-idiomatic way) so that any `Button` can adopt them
+//  with `.buttonStyle(.lanaPrimary)`.
 //
-//  Ambos estilos:
-//   - disparan háptico en pressed
-//   - reaccionan visualmente al press (escala + opacidad)
-//   - respetan el estado disabled del Environment
-//   - soportan icono SF Symbol opcional como prefix
+//  Both styles:
+//   - fire haptics on press
+//   - react visually to press (scale + opacity)
+//   - respect the `Environment.isEnabled` state
+//   - support an optional SF Symbol icon as prefix via `Label`
 //
 
 import SwiftUI
 
 // MARK: - PrimaryButton
 
-/// Botón filled con color de marca. Para la acción principal de cada
-/// pantalla (Guardar, Continuar, Agregar transacción).
+/// Filled button using the brand color. For the primary action of each
+/// screen (Save, Continue, Add transaction).
 struct LanaPrimaryButtonStyle: ButtonStyle {
     var fullWidth: Bool = true
 
@@ -49,8 +49,8 @@ struct LanaPrimaryButtonStyle: ButtonStyle {
 
 // MARK: - SecondaryButton
 
-/// Botón tinted (fill suave del color de marca). Para acciones
-/// secundarias junto a un primario, o aisladas de menor jerarquía.
+/// Tinted button (soft fill of the brand color). For secondary actions
+/// next to a primary, or standalone lower-emphasis actions.
 struct LanaSecondaryButtonStyle: ButtonStyle {
     var fullWidth: Bool = true
 
@@ -99,25 +99,25 @@ extension ButtonStyle where Self == LanaSecondaryButtonStyle {
 
 #Preview("Buttons") {
     VStack(spacing: LanaSpacing.lg) {
-        Button("Agregar transacción") {}
+        Button("Add transaction") {}
             .buttonStyle(.lanaPrimary)
 
         Button {} label: {
-            Label("Continuar", systemImage: "arrow.right")
+            Label("Continue", systemImage: "arrow.right")
         }
         .buttonStyle(.lanaPrimary)
 
-        Button("Cancelar") {}
+        Button("Cancel") {}
             .buttonStyle(.lanaSecondary)
 
-        Button("Deshabilitado") {}
+        Button("Disabled") {}
             .buttonStyle(.lanaPrimary)
             .disabled(true)
 
         HStack(spacing: LanaSpacing.md) {
-            Button("Cancelar") {}
+            Button("Cancel") {}
                 .buttonStyle(.lanaSecondary)
-            Button("Guardar") {}
+            Button("Save") {}
                 .buttonStyle(.lanaPrimary)
         }
     }

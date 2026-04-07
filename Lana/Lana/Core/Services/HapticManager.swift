@@ -2,15 +2,15 @@
 //  HapticManager.swift
 //  Lana
 //
-//  Wrapper centralizado de feedback háptico. Toda la app debe pasar
-//  por aquí para que sea trivial silenciar los hápticos a futuro
-//  (settings: "vibrations off", modo bajo consumo, etc.).
+//  Centralized haptic feedback wrapper. The whole app should go through
+//  this type so it is trivial to silence haptics in the future
+//  (settings: "vibrations off", low power mode, etc.).
 //
-//  Patrón: singleton @MainActor. Los generadores de UIKit deben
-//  vivir en main thread, así que la clase entera se aísla ahí y
-//  podemos llamarla desde cualquier vista SwiftUI sin fricciones.
+//  Pattern: @MainActor singleton. UIKit feedback generators must live on
+//  the main thread, so the entire class is isolated there and we can
+//  call it from any SwiftUI view without friction.
 //
-//  Uso:
+//  Usage:
 //      HapticManager.shared.impact(.light)
 //      HapticManager.shared.success()
 //      HapticManager.shared.selectionChanged()
@@ -22,8 +22,8 @@ import UIKit
 final class HapticManager {
     static let shared = HapticManager()
 
-    // Generadores precargados — preparar y reutilizar es más eficiente
-    // que crear uno nuevo en cada toque.
+    // Pre-allocated generators — preparing and reusing is more efficient
+    // than constructing a new one on every tap.
     private let lightImpact = UIImpactFeedbackGenerator(style: .light)
     private let mediumImpact = UIImpactFeedbackGenerator(style: .medium)
     private let heavyImpact = UIImpactFeedbackGenerator(style: .heavy)
@@ -34,7 +34,7 @@ final class HapticManager {
 
     private init() {}
 
-    /// Impacto físico (botones, swipes confirmados).
+    /// Physical impact feedback (buttons, confirmed swipes).
     func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
         switch style {
         case .light:
@@ -52,28 +52,28 @@ final class HapticManager {
         }
     }
 
-    /// Éxito (transacción guardada, meta alcanzada).
+    /// Success notification (transaction saved, goal reached).
     func success() {
         notification.notificationOccurred(.success)
     }
 
-    /// Advertencia (presupuesto al límite).
+    /// Warning notification (budget at threshold).
     func warning() {
         notification.notificationOccurred(.warning)
     }
 
-    /// Error (validación fallida).
+    /// Error notification (validation failed).
     func error() {
         notification.notificationOccurred(.error)
     }
 
-    /// Cambio de selección (categorías, segmentos, picker).
+    /// Selection changed (categories, segments, picker).
     func selectionChanged() {
         selection.selectionChanged()
     }
 
-    /// Pre-prepara los generadores. Llamar antes de una secuencia de
-    /// hápticos previsible (ej. al abrir un sheet de captura).
+    /// Pre-prepare the generators. Call before a predictable burst of
+    /// haptics (e.g. when opening a transaction capture sheet).
     func prepare() {
         lightImpact.prepare()
         mediumImpact.prepare()

@@ -2,16 +2,16 @@
 //  CurrencyFormatter.swift
 //  Lana
 //
-//  Formateo de montos. Configurable por código de moneda (ISO 4217)
-//  y locale. Internamente usa `Decimal.formatted(.currency(code:))`
-//  que es la forma moderna y `Sendable` (no `NumberFormatter`).
+//  Money formatting. Configurable per ISO 4217 currency code and locale.
+//  Internally uses `Decimal.formatted(.currency(code:))`, which is the
+//  modern and `Sendable` path (we deliberately avoid `NumberFormatter`,
+//  which is not Sendable).
 //
-//  Por qué `Decimal` y no `Double`:
-//   - Las cifras monetarias deben ser exactas. `Double` introduce
-//     errores de punto flotante (0.1 + 0.2 != 0.3) que se acumulan
-//     en sumas grandes y producen totales incorrectos. `Decimal`
-//     mantiene precisión arbitraria.
-//   - Todos los modelos de SwiftData usarán `Decimal` para `amount`.
+//  Why `Decimal` and not `Double`:
+//   - Monetary amounts must be exact. `Double` introduces floating-point
+//     errors (0.1 + 0.2 != 0.3) that accumulate across large sums and
+//     produce incorrect totals. `Decimal` keeps arbitrary precision.
+//   - Every SwiftData model will use `Decimal` for `amount`.
 //
 
 import Foundation
@@ -20,7 +20,7 @@ struct CurrencyFormatter: Sendable, Equatable, Hashable {
     /// ISO 4217 (MXN, USD, EUR, ...).
     let currencyCode: String
 
-    /// Locale para separadores, símbolos y orden.
+    /// Locale used for separators, symbols and ordering.
     let locale: Locale
 
     init(currencyCode: String, locale: Locale) {
@@ -28,9 +28,9 @@ struct CurrencyFormatter: Sendable, Equatable, Hashable {
         self.locale = locale
     }
 
-    // MARK: - Formato estándar
+    // MARK: - Standard format
 
-    /// Formato completo con dos decimales: "$1,234.56" / "$1,234.56 MXN".
+    /// Full format with two fraction digits: "$1,234.56" / "$1,234.56 MXN".
     func string(from amount: Decimal) -> String {
         amount.formatted(
             .currency(code: currencyCode)
@@ -38,15 +38,15 @@ struct CurrencyFormatter: Sendable, Equatable, Hashable {
         )
     }
 
-    /// Conveniencia para `Double`. Internamente convierte a `Decimal`.
+    /// Convenience for `Double`. Internally converts to `Decimal`.
     func string(from amount: Double) -> String {
         string(from: Decimal(amount))
     }
 
-    // MARK: - Formato compacto (sin decimales si es entero)
+    // MARK: - Compact format (skips decimals when whole)
 
-    /// Igual que `string(from:)` pero omite `.00` cuando el monto es entero.
-    /// Útil para hero numbers en el dashboard.
+    /// Same as `string(from:)` but omits `.00` when the amount is whole.
+    /// Useful for hero numbers in the dashboard.
     func compactString(from amount: Decimal) -> String {
         amount.formatted(
             .currency(code: currencyCode)
@@ -55,9 +55,9 @@ struct CurrencyFormatter: Sendable, Equatable, Hashable {
         )
     }
 
-    // MARK: - Modo "ocultar montos" (Fase 12)
+    // MARK: - "Hide amounts" mode (Fase 12)
 
-    /// Reemplaza los dígitos por `•` manteniendo el símbolo de moneda.
+    /// Replaces digits with `•` while keeping the currency symbol.
     /// `redacted("$1,234.56")` → `"$•••••"`.
     func redactedString(from amount: Decimal) -> String {
         let formatted = string(from: amount)
@@ -67,9 +67,9 @@ struct CurrencyFormatter: Sendable, Equatable, Hashable {
         return String(redacted)
     }
 
-    // MARK: - Defaults predefinidos
+    // MARK: - Predefined defaults
 
-    /// Default para usuarios mexicanos. Es la moneda principal del MVP.
+    /// Default for Mexican users. The MVP's primary currency.
     static let mxn = CurrencyFormatter(
         currencyCode: "MXN",
         locale: Locale(identifier: "es_MX")
@@ -84,12 +84,21 @@ struct CurrencyFormatter: Sendable, Equatable, Hashable {
         currencyCode: "EUR",
         locale: Locale(identifier: "es_ES")
     )
+
+    /// Resolves to the device's current locale and that locale's
+    /// preferred currency code. Use this for "follow system" formatting
+    /// until the user picks an explicit currency in Settings.
+    static var current: CurrencyFormatter {
+        let locale = Locale.current
+        let code = locale.currency?.identifier ?? "USD"
+        return CurrencyFormatter(currencyCode: code, locale: locale)
+    }
 }
 
-// MARK: - Helpers de Decimal
+// MARK: - Decimal helpers
 
 extension Decimal {
-    /// `true` si el número tiene parte decimal distinta de cero.
+    /// `true` if the number has a non-zero fractional part.
     var hasFractionalPart: Bool {
         var value = self
         var truncated = Decimal()
