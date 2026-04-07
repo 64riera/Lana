@@ -56,6 +56,9 @@ struct DashboardView: View {
                 VStack(spacing: LanaSpacing.lg) {
                     balanceHeader(viewModel: viewModel)
                     monthCard(viewModel: viewModel)
+                    if !viewModel.topBudgets.isEmpty {
+                        budgetsCard(viewModel: viewModel)
+                    }
                     spendingChartCard(viewModel: viewModel)
                     topCategoriesCard(viewModel: viewModel)
                 }
@@ -167,6 +170,49 @@ struct DashboardView: View {
             )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func budgetsCard(viewModel: DashboardViewModel) -> some View {
+        Card {
+            VStack(alignment: .leading, spacing: LanaSpacing.md) {
+                Text("Budgets to watch")
+                    .font(.lanaHeadline)
+                    .foregroundStyle(Color.lanaPrimaryText)
+
+                VStack(spacing: LanaSpacing.md) {
+                    ForEach(viewModel.topBudgets) { snapshot in
+                        budgetSnapshotRow(snapshot)
+                    }
+                }
+            }
+        }
+    }
+
+    private func budgetSnapshotRow(_ snapshot: DashboardViewModel.BudgetSnapshot) -> some View {
+        VStack(alignment: .leading, spacing: LanaSpacing.xs) {
+            HStack {
+                Circle()
+                    .fill(Color.lanaHex(snapshot.colorHex))
+                    .frame(width: 10, height: 10)
+                Text(verbatim: snapshot.categoryName)
+                    .font(.lanaSubheadline)
+                    .foregroundStyle(Color.lanaPrimaryText)
+                Spacer()
+                Text(verbatim: "\(Int((snapshot.fraction * 100).rounded()))%")
+                    .font(.lanaCaptionEmphasis)
+                    .foregroundStyle(percentColor(snapshot.fraction))
+                    .monospacedDigit()
+            }
+            BudgetProgressBar(fraction: snapshot.fraction)
+        }
+    }
+
+    private func percentColor(_ fraction: Double) -> Color {
+        switch fraction {
+        case ..<0.75: .lanaSecondaryText
+        case ..<0.90: .lanaWarning
+        default: .lanaExpense
+        }
     }
 
     private func spendingChartCard(viewModel: DashboardViewModel) -> some View {

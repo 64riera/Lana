@@ -123,4 +123,50 @@ struct NotificationScheduler: Sendable {
             withIdentifiers: [Self.identifier(for: templateID)]
         )
     }
+
+    // MARK: - Budget alerts
+
+    /// Posts an immediate notification announcing that a budget has
+    /// crossed a spending threshold. Each `(budgetID, threshold)`
+    /// pair gets a unique identifier so multiple thresholds can
+    /// coexist in the notification center until the user dismisses
+    /// them. No-op if the user has not authorized notifications.
+    func postBudgetAlert(
+        budgetID: UUID,
+        categoryName: String,
+        threshold: Int
+    ) async {
+        guard await requestAuthorizationIfNeeded() else { return }
+
+        let content = UNMutableNotificationContent()
+        content.title = String(
+            format: String(localized: "Budget alert title"),
+            categoryName
+        )
+        content.body = String(
+            format: String(localized: "Budget alert body"),
+            threshold
+        )
+        content.sound = .default
+
+        // 1-second trigger so the system schedules it cleanly even
+        // if we're called rapidly during a launch evaluation pass.
+        let trigger = UNTimeIntervalNotificationTrigger(
+            timeInterval: 1,
+            repeats: false
+        )
+        let request = UNNotificationRequest(
+            identifier: "budget-\(budgetID.uuidString)-\(threshold)",
+            content: content,
+            trigger: trigger
+        )
+
+        do {
+            try await center.add(request)
+        } catch {
+            logger.error(
+                "Failed to post budget alert: \(String(reflecting: error), privacy: .public)"
+            )
+        }
+    }
 }

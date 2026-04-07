@@ -151,7 +151,7 @@ struct TransactionFormView: View {
     private var categoryStrip: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LanaSpacing.md) {
-                ForEach(viewModel.categoriesForSelectedType) { category in
+                ForEach(viewModel.categoriesForSelectedType, id: \.id) { category in
                     categoryChip(category)
                 }
             }
@@ -228,7 +228,7 @@ struct TransactionFormView: View {
     ) -> some View {
         let selected = viewModel.accounts.first { $0.id == selection.wrappedValue }
         return Menu {
-            ForEach(viewModel.accounts) { account in
+            ForEach(viewModel.accounts, id: \.id) { account in
                 Button {
                     selection.wrappedValue = account.id
                 } label: {

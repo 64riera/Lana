@@ -28,18 +28,24 @@ struct MainTabView: View {
             Tab("Transactions", systemImage: "list.bullet.rectangle.portrait.fill") {
                 TransactionsListView()
             }
+            Tab("Budgets", systemImage: "chart.bar.fill") {
+                BudgetsListView()
+            }
             Tab("Recurring", systemImage: "repeat") {
                 RecurringListView()
             }
         }
         .tint(Color.lanaAccent)
-        // Materialize any past-due recurring transactions on every
-        // app activation. Idempotent — does nothing when nothing is
-        // due. Runs as a fire-and-forget task so it never blocks UI.
+        // On every app activation: materialize past-due recurring
+        // transactions, then evaluate budgets so any threshold
+        // crossings (driven either by the new transactions or by
+        // catch-up imports) post their notification right away.
+        // Both passes are idempotent fire-and-forget — they never
+        // block UI and do nothing when nothing is due.
         .task {
             guard let repositories else { return }
-            let runner = RecurrenceEngineRunner(repositories: repositories)
-            await runner.run()
+            await RecurrenceEngineRunner(repositories: repositories).run()
+            await BudgetAlertService(repositories: repositories).evaluate()
         }
     }
 }

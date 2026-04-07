@@ -824,6 +824,132 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Yearly" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Anual" } }
       }
+    },
+    "%@ left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ left" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ disponible" } }
+      }
+    },
+    "%@ over" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ over" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ excedido" } }
+      }
+    },
+    "A local notification fires the first time spending crosses each enabled threshold during the period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "A local notification fires the first time spending crosses each enabled threshold during the period." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Una notificación local se dispara la primera vez que el gasto cruza cada umbral activo durante el período." } }
+      }
+    },
+    "Alert at 100%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Alert at 100%" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alerta al 100%" } }
+      }
+    },
+    "Alert at 75%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Alert at 75%" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alerta al 75%" } }
+      }
+    },
+    "Alert at 90%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Alert at 90%" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alerta al 90%" } }
+      }
+    },
+    "Alerts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Alerts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Alertas" } }
+      }
+    },
+    "Budget alert body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You've used %d%% of this period's limit." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Has usado %d%% del límite de este período." } }
+      }
+    },
+    "Budget alert title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ budget" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Presupuesto de %@" } }
+      }
+    },
+    "Budgets" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Budgets" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Presupuestos" } }
+      }
+    },
+    "Budgets to watch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Budgets to watch" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Presupuestos a vigilar" } }
+      }
+    },
+    "Delete budget" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete budget" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminar presupuesto" } }
+      }
+    },
+    "Delete this budget?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete this budget?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Eliminar este presupuesto?" } }
+      }
+    },
+    "Edit budget" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit budget" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Editar presupuesto" } }
+      }
+    },
+    "New budget" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New budget" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nuevo presupuesto" } }
+      }
+    },
+    "No budgets yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No budgets yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin presupuestos aún" } }
+      }
+    },
+    "Period" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Period" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Período" } }
+      }
+    },
+    "Set monthly or weekly limits per category to keep spending on track." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Set monthly or weekly limits per category to keep spending on track." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Define límites mensuales o semanales por categoría para mantener el gasto en orden." } }
+      }
     }
   },
   "version" : "1.0"

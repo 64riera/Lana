@@ -145,7 +145,7 @@ struct RecurringFormView: View {
     private var accountSection: some View {
         Section {
             Picker(selection: $viewModel.selectedAccountID) {
-                ForEach(viewModel.accounts) { account in
+                ForEach(viewModel.accounts, id: \.id) { account in
                     Text(verbatim: account.name).tag(Optional(account.id))
                 }
             } label: {
@@ -163,7 +163,7 @@ struct RecurringFormView: View {
             } else {
                 Picker(selection: $viewModel.selectedCategoryID) {
                     Text("Select").tag(UUID?.none)
-                    ForEach(viewModel.categoriesForSelectedType) { category in
+                    ForEach(viewModel.categoriesForSelectedType, id: \.id) { category in
                         Text(verbatim: category.name).tag(Optional(category.id))
                     }
                 } label: {

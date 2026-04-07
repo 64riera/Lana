@@ -44,12 +44,23 @@ final class DashboardViewModel {
         var id: UUID { categoryID }
     }
 
+    /// One row in the dashboard's "Budgets at risk" card. Joins the
+    /// budget's category name to its current-period progress.
+    struct BudgetSnapshot: Identifiable, Equatable {
+        let budgetID: UUID
+        let categoryName: String
+        let colorHex: String
+        let fraction: Double
+        var id: UUID { budgetID }
+    }
+
     private(set) var totalBalance: Decimal = 0
     private(set) var monthIncome: Decimal = 0
     private(set) var monthExpense: Decimal = 0
     private(set) var monthNet: Decimal = 0
     private(set) var dailyExpenses: [DailyExpense] = []
     private(set) var topCategories: [CategoryTotal] = []
+    private(set) var topBudgets: [BudgetSnapshot] = []
     private(set) var isLoading: Bool = false
     private(set) var loadError: Error?
 
@@ -82,6 +93,7 @@ final class DashboardViewModel {
             let accounts = try await repositories.account.fetchActive()
             let allTransactions = try await repositories.transaction.fetchAll()
             let categories = try await repositories.category.fetchAll()
+            let budgets = try await repositories.budget.fetchAll()
 
             let monthRange = Self.currentMonthRange(now: Date(), calendar: calendar)
             let monthTransactions = allTransactions.filter {
@@ -104,6 +116,13 @@ final class DashboardViewModel {
                 from: monthTransactions,
                 categories: categories,
                 limit: 5
+            )
+            topBudgets = Self.topBudgets(
+                budgets: budgets,
+                allTransactions: allTransactions,
+                now: Date(),
+                calendar: calendar,
+                limit: 3
             )
             displayCurrencyCode = accounts.first?.currencyCode ?? displayCurrencyCode
             loadError = nil
@@ -171,6 +190,37 @@ final class DashboardViewModel {
             cursor = next
         }
         return result
+    }
+
+    /// Top budgets by current-period progress. Computes a snapshot
+    /// for each budget and returns the highest-fraction `limit`
+    /// entries — i.e. the budgets the user should worry about most.
+    static func topBudgets(
+        budgets: [Budget],
+        allTransactions: [Transaction],
+        now: Date,
+        calendar: Calendar,
+        limit: Int
+    ) -> [BudgetSnapshot] {
+        let snapshots = budgets.map { budget -> BudgetSnapshot in
+            let progress = BudgetCalculator.progress(
+                for: budget,
+                in: allTransactions,
+                now: now,
+                calendar: calendar
+            )
+            return BudgetSnapshot(
+                budgetID: budget.id,
+                categoryName: budget.category?.name
+                    ?? String(localized: "Uncategorized"),
+                colorHex: budget.category?.colorHex ?? "0x6B7280",
+                fraction: progress.fraction
+            )
+        }
+        return snapshots
+            .sorted { $0.fraction > $1.fraction }
+            .prefix(limit)
+            .map { $0 }
     }
 
     /// Top expense categories from `transactions`, joined to the
