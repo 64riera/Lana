@@ -2212,6 +2212,125 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Target amount" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Monto objetivo" } }
       }
+    },
+    "Avg daily spend" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Avg daily spend" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gasto diario promedio" } }
+      }
+    },
+    "Balance trend" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Balance trend" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tendencia de saldo" } }
+      }
+    },
+    "Biggest day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Biggest day" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Día con más gasto" } }
+      }
+    },
+    "Income vs expense" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Income vs expense" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ingresos vs gastos" } }
+      }
+    },
+    "Insights" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Insights" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Perspectivas" } }
+      }
+    },
+    "Key metrics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Key metrics" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Métricas clave" } }
+      }
+    },
+    "No categorized expenses in this period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No categorized expenses in this period." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin gastos categorizados en este período." } }
+      }
+    },
+    "Not enough data for this period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not enough data for this period." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Datos insuficientes para este período." } }
+      }
+    },
+    "Reports" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reports" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reportes" } }
+      }
+    },
+    "Savings rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Savings rate" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tasa de ahorro" } }
+      }
+    },
+    "Spending by category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Spending by category" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Gasto por categoría" } }
+      }
+    },
+    "Spending is down %d%% vs the previous period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Spending is down %d%% vs the previous period." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El gasto bajó %d%% vs el período anterior." } }
+      }
+    },
+    "Spending is up %d%% vs the previous period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Spending is up %d%% vs the previous period." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El gasto subió %d%% vs el período anterior." } }
+      }
+    },
+    "Top category" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top category" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Categoría principal" } }
+      }
+    },
+    "Week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Week" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Semana" } }
+      }
+    },
+    "Year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Year" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Año" } }
+      }
+    },
+    "You saved %d%% of your income this period." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "You saved %d%% of your income this period." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ahorraste %d%% de tus ingresos este período." } }
+      }
     }
   },
   "version" : "1.1"

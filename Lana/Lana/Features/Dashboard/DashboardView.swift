@@ -32,6 +32,15 @@ struct DashboardView: View {
             .background(Color.lanaBackground)
             .navigationTitle("Overview")
             .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        ReportsView()
+                    } label: {
+                        Image(systemName: "chart.xyaxis.line")
+                    }
+                }
+            }
             .task {
                 if viewModel == nil, let repositories {
                     viewModel = DashboardViewModel(repositories: repositories)
