@@ -3,8 +3,8 @@
 //  Lana
 //
 //  Tab container shown after onboarding completes. Holds the core
-//  feature tabs plus settings. Settings is at the end — convention
-//  in finance apps is to keep the most-used features leftmost.
+//  feature tabs. Settings lives in the Dashboard toolbar (gear icon)
+//  to keep the tab bar focused on the four main workflows.
 //
 
 import SwiftUI
@@ -17,7 +17,7 @@ struct MainTabView: View {
     var body: some View {
         TabView {
             Tab("Overview", systemImage: "chart.pie.fill") {
-                DashboardView()
+                DashboardView(lockManager: lockManager)
             }
             Tab("Transactions", systemImage: "list.bullet.rectangle.portrait.fill") {
                 TransactionsListView()
@@ -28,11 +28,6 @@ struct MainTabView: View {
             Tab("Goals", systemImage: "target") {
                 GoalsListView()
             }
-            Tab("Settings", systemImage: "gearshape.fill") {
-                NavigationStack {
-                    SettingsView(lockManager: lockManager)
-                }
-            }
         }
         .tint(Color.lanaAccent)
         // On every app activation: materialize past-due recurring
@@ -42,6 +37,7 @@ struct MainTabView: View {
             guard let repositories else { return }
             await RecurrenceEngineRunner(repositories: repositories).run()
             await BudgetAlertService(repositories: repositories).evaluate()
+            await WidgetDataService.refresh(repositories: repositories)
         }
     }
 }

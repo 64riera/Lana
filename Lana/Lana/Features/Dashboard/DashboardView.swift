@@ -20,6 +20,8 @@ import SwiftUI
 struct DashboardView: View {
     @Environment(\.repositories) private var repositories
 
+    let lockManager: AppLockManager
+
     @State private var viewModel: DashboardViewModel?
     @State private var isPresentingNewTransaction: Bool = false
 
@@ -33,6 +35,13 @@ struct DashboardView: View {
             .navigationTitle("Overview")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink {
+                        SettingsView(lockManager: lockManager)
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     HStack(spacing: LanaSpacing.lg) {
                         NavigationLink {

@@ -27,6 +27,12 @@
 		<string>iCloud.sergio.Lana</string>
 	</array>
 
+	<!-- App Group: shared container for widget data exchange -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.sergio.Lana</string>
+	</array>
+
 	<!--
 	  In-App Purchase requires no extra entitlement; just enable the
 	  "In-App Purchase" capability for bundle id sergio.Lana in App

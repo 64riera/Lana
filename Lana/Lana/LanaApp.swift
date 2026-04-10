@@ -37,23 +37,8 @@ struct LanaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            #if DEBUG
-            // In DEBUG we wrap the app in a TabView with the design
-            // system gallery as the second tab. RELEASE compiles
-            // straight to `RootView`, no overhead, no extra symbols.
-            TabView {
-                Tab("App", systemImage: "app.fill") {
-                    RootView(lockManager: lockManager)
-                }
-                Tab("DS", systemImage: "paintpalette.fill") {
-                    ComponentGallery()
-                }
-            }
-            .tint(Color.lanaAccent)
-            #else
             RootView(lockManager: lockManager)
                 .tint(Color.lanaAccent)
-            #endif
         }
         .modelContainer(modelContainer)
         .environment(\.repositories, repositories)

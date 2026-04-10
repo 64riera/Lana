@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		6510BF0D2F84A2B200B05BD2 /* LanaWidgets.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 6510BF012F84A2B200B05BD2 /* LanaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		6510BDDD2F84A2B200B05BD2 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -14,11 +18,33 @@
 			remoteGlobalIDString = 6510BB822F848A1300B05BD2;
 			remoteInfo = Lana;
 		};
+		6510BF072F84A2B200B05BD2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6510BB7B2F848A1300B05BD2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6510BF062F84A2B200B05BD2;
+			remoteInfo = LanaWidgets;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6510BF0C2F84A2B200B05BD2 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6510BF0D2F84A2B200B05BD2 /* LanaWidgets.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		6510BB832F848A1300B05BD2 /* Lana.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lana.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6510BDD92F84A2B200B05BD2 /* LanaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LanaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6510BF012F84A2B200B05BD2 /* LanaWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LanaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -30,6 +56,11 @@
 		6510BDDA2F84A2B200B05BD2 /* LanaTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = LanaTests;
+			sourceTree = "<group>";
+		};
+		6510BF022F84A2B200B05BD2 /* LanaWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LanaWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -49,6 +80,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6510BF042F84A2B200B05BD2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -56,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				6510BB852F848A1300B05BD2 /* Lana */,
+				6510BF022F84A2B200B05BD2 /* LanaWidgets */,
 				6510BDDA2F84A2B200B05BD2 /* LanaTests */,
 				6510BB842F848A1300B05BD2 /* Products */,
 			);
@@ -66,6 +105,7 @@
 			children = (
 				6510BB832F848A1300B05BD2 /* Lana.app */,
 				6510BDD92F84A2B200B05BD2 /* LanaTests.xctest */,
+				6510BF012F84A2B200B05BD2 /* LanaWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -80,10 +120,12 @@
 				6510BB7F2F848A1300B05BD2 /* Sources */,
 				6510BB802F848A1300B05BD2 /* Frameworks */,
 				6510BB812F848A1300B05BD2 /* Resources */,
+				6510BF0C2F84A2B200B05BD2 /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				6510BF082F84A2B200B05BD2 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				6510BB852F848A1300B05BD2 /* Lana */,
@@ -118,6 +160,28 @@
 			productReference = 6510BDD92F84A2B200B05BD2 /* LanaTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		6510BF062F84A2B200B05BD2 /* LanaWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6510BF0B2F84A2B200B05BD2 /* Build configuration list for PBXNativeTarget "LanaWidgets" */;
+			buildPhases = (
+				6510BF032F84A2B200B05BD2 /* Sources */,
+				6510BF042F84A2B200B05BD2 /* Frameworks */,
+				6510BF052F84A2B200B05BD2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6510BF022F84A2B200B05BD2 /* LanaWidgets */,
+			);
+			name = LanaWidgets;
+			packageProductDependencies = (
+			);
+			productName = LanaWidgets;
+			productReference = 6510BF012F84A2B200B05BD2 /* LanaWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -134,6 +198,9 @@
 					6510BDD82F84A2B200B05BD2 = {
 						CreatedOnToolsVersion = 26.4;
 						TestTargetID = 6510BB822F848A1300B05BD2;
+					};
+					6510BF062F84A2B200B05BD2 = {
+						CreatedOnToolsVersion = 26.4;
 					};
 				};
 			};
@@ -152,6 +219,7 @@
 			projectRoot = "";
 			targets = (
 				6510BB822F848A1300B05BD2 /* Lana */,
+				6510BF062F84A2B200B05BD2 /* LanaWidgets */,
 				6510BDD82F84A2B200B05BD2 /* LanaTests */,
 			);
 		};
@@ -166,6 +234,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		6510BDD72F84A2B200B05BD2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6510BF052F84A2B200B05BD2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -189,6 +264,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6510BF032F84A2B200B05BD2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -196,6 +278,11 @@
 			isa = PBXTargetDependency;
 			target = 6510BB822F848A1300B05BD2 /* Lana */;
 			targetProxy = 6510BDDD2F84A2B200B05BD2 /* PBXContainerItemProxy */;
+		};
+		6510BF082F84A2B200B05BD2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6510BF062F84A2B200B05BD2 /* LanaWidgets */;
+			targetProxy = 6510BF072F84A2B200B05BD2 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -455,6 +542,73 @@
 			};
 			name = Release;
 		};
+		6510BF092F84A2B200B05BD2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LanaWidgets/LanaWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6M47875AQK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LanaWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Lana Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = sergio.Lana.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6510BF0A2F84A2B200B05BD2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LanaWidgets/LanaWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6M47875AQK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "LanaWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Lana Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = sergio.Lana.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -481,6 +635,15 @@
 			buildConfigurations = (
 				6510BDDF2F84A2B200B05BD2 /* Debug */,
 				6510BDE02F84A2B200B05BD2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6510BF0B2F84A2B200B05BD2 /* Build configuration list for PBXNativeTarget "LanaWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6510BF092F84A2B200B05BD2 /* Debug */,
+				6510BF0A2F84A2B200B05BD2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
