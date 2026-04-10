@@ -19,11 +19,14 @@ import SwiftUI
 
 struct DashboardView: View {
     @Environment(\.repositories) private var repositories
+    @Environment(\.isPremium) private var isPremium
 
     let lockManager: AppLockManager
 
     @State private var viewModel: DashboardViewModel?
     @State private var isPresentingNewTransaction: Bool = false
+    @State private var aiInsight: AICategorizationService.MonthlyInsight?
+    @State private var isLoadingInsight: Bool = false
 
     var body: some View {
         NavigationStack {
@@ -68,7 +71,10 @@ struct DashboardView: View {
                 }
                 await viewModel?.reload()
             }
-            .refreshable { await viewModel?.reload() }
+            .refreshable {
+                await viewModel?.reload()
+                if isPremium { await loadAIInsight() }
+            }
             .sheet(isPresented: $isPresentingNewTransaction, onDismiss: {
                 Task { await viewModel?.reload() }
             }) {
@@ -91,6 +97,9 @@ struct DashboardView: View {
                     }
                     spendingChartCard(viewModel: viewModel)
                     topCategoriesCard(viewModel: viewModel)
+                    if isPremium, let insight = aiInsight {
+                        aiInsightCard(insight)
+                    }
                 }
                 .padding(.horizontal, LanaSpacing.lg)
                 .padding(.top, LanaSpacing.md)
@@ -352,6 +361,39 @@ struct DashboardView: View {
         }
     }
 
+    private func aiInsightCard(_ insight: AICategorizationService.MonthlyInsight) -> some View {
+        Card {
+            VStack(alignment: .leading, spacing: LanaSpacing.md) {
+                HStack(spacing: LanaSpacing.sm) {
+                    Image(systemName: "brain.fill")
+                        .foregroundStyle(Color.lanaAccent)
+                    Text("AI Insights")
+                        .font(.lanaHeadline)
+                        .foregroundStyle(Color.lanaPrimaryText)
+                }
+
+                Text(verbatim: insight.summary)
+                    .font(.lanaBody)
+                    .foregroundStyle(Color.lanaPrimaryText)
+
+                if !insight.highlights.isEmpty {
+                    VStack(alignment: .leading, spacing: LanaSpacing.sm) {
+                        ForEach(Array(insight.highlights.enumerated()), id: \.offset) { _, tip in
+                            HStack(alignment: .top, spacing: LanaSpacing.sm) {
+                                Image(systemName: "lightbulb.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(Color.lanaWarning)
+                                Text(verbatim: tip)
+                                    .font(.lanaSubheadline)
+                                    .foregroundStyle(Color.lanaSecondaryText)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private var floatingAddButton: some View {
         Button {
             HapticManager.shared.impact(.medium)
@@ -369,5 +411,42 @@ struct DashboardView: View {
         }
         .buttonStyle(.plain)
         .padding(LanaSpacing.xl)
+    }
+
+    // MARK: - AI insight loading
+
+    private func loadAIInsight() async {
+        guard let viewModel, !isLoadingInsight else { return }
+        // Only load if we have spending data and an API key.
+        guard viewModel.monthExpense > 0,
+              !UserDefaults.standard.string(forKey: "anthropicAPIKey").isNilOrEmpty
+        else { return }
+
+        isLoadingInsight = true
+        defer { isLoadingInsight = false }
+
+        let topCats = viewModel.topCategories.map { (name: $0.name, amount: $0.amount) }
+        let txCount = viewModel.dailyExpenses.reduce(0) { $0 + ($1.amount > 0 ? 1 : 0) }
+
+        do {
+            aiInsight = try await AICategorizationService.generateMonthlyInsight(
+                income: viewModel.monthIncome,
+                expense: viewModel.monthExpense,
+                topCategories: topCats,
+                transactionCount: txCount,
+                currencyCode: viewModel.displayCurrencyCode
+            )
+        } catch {
+            // Non-fatal — insight is a nice-to-have.
+        }
+    }
+}
+
+private extension Optional where Wrapped == String {
+    var isNilOrEmpty: Bool {
+        switch self {
+        case .none: true
+        case let .some(value): value.isEmpty
+        }
     }
 }

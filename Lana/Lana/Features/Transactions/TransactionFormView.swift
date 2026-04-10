@@ -21,15 +21,21 @@
 //  with the keypad layout.
 //
 
+import PhotosUI
 import SwiftUI
 
 struct TransactionFormView: View {
     @Environment(\.repositories) private var repositories
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.isPremium) private var isPremium
 
     @State private var viewModel: TransactionFormViewModel
     @State private var showingNotesEditor: Bool = false
     @State private var showingDeleteConfirm: Bool = false
+    @State private var showingPhotoPicker: Bool = false
+    @State private var showingCamera: Bool = false
+    @State private var showingPaywall: Bool = false
+    @State private var selectedPhotoItem: PhotosPickerItem?
 
     init(mode: TransactionFormViewModel.Mode = .create, repositories: LanaRepositories) {
         _viewModel = State(
@@ -44,7 +50,13 @@ struct TransactionFormView: View {
                     typeSegment
                     amountDisplay
                     AmountKeypad(buffer: $viewModel.amountBuffer)
+                    if isPremium {
+                        receiptScanRow
+                    }
                     if viewModel.type != .transfer {
+                        if let suggestion = viewModel.aiSuggestion {
+                            aiSuggestionBanner(suggestion)
+                        }
                         categoryStrip
                     }
                     detailsCard
@@ -59,6 +71,24 @@ struct TransactionFormView: View {
             .task { await viewModel.load() }
             .sheet(isPresented: $showingNotesEditor) {
                 NotesEditorSheet(notes: $viewModel.notes)
+            }
+            .sheet(isPresented: $showingPaywall) {
+                PaywallView()
+            }
+            .photosPicker(
+                isPresented: $showingPhotoPicker,
+                selection: $selectedPhotoItem,
+                matching: .images
+            )
+            .onChange(of: selectedPhotoItem) { _, newItem in
+                guard let newItem else { return }
+                Task {
+                    if let data = try? await newItem.loadTransferable(type: Data.self),
+                       let image = UIImage(data: data) {
+                        viewModel.receiptImage = image
+                        await viewModel.processReceipt()
+                    }
+                }
             }
             .confirmationDialog(
                 "Delete this transaction?",
@@ -299,6 +329,70 @@ struct TransactionFormView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+
+    // MARK: - Receipt scan (Premium)
+
+    private var receiptScanRow: some View {
+        HStack(spacing: LanaSpacing.md) {
+            Button {
+                showingPhotoPicker = true
+            } label: {
+                Label {
+                    if viewModel.isProcessingOCR {
+                        HStack(spacing: LanaSpacing.sm) {
+                            ProgressView().controlSize(.small)
+                            Text("Scanning receipt...")
+                        }
+                    } else {
+                        Text("Scan receipt")
+                    }
+                } icon: {
+                    Image(systemName: "doc.text.viewfinder")
+                }
+                .font(.lanaSubheadline)
+                .foregroundStyle(Color.lanaAccent)
+            }
+            .disabled(viewModel.isProcessingOCR)
+
+            Spacer()
+
+            if viewModel.receiptImage != nil && !viewModel.isProcessingOCR {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Color.lanaSuccess)
+            }
+        }
+        .padding(.horizontal, LanaSpacing.xs)
+    }
+
+    private func aiSuggestionBanner(_ suggestion: String) -> some View {
+        HStack(spacing: LanaSpacing.sm) {
+            Image(systemName: "brain.fill")
+                .font(.caption)
+                .foregroundStyle(Color.lanaAccent)
+            Text("AI suggests: \(suggestion)")
+                .font(.lanaCaption)
+                .foregroundStyle(Color.lanaSecondaryText)
+            Spacer()
+            Button {
+                if let match = viewModel.categoriesForSelectedType.first(where: {
+                    $0.name.lowercased() == suggestion.lowercased()
+                }) {
+                    HapticManager.shared.impact(.light)
+                    viewModel.selectedCategoryID = match.id
+                }
+            } label: {
+                Text("Apply")
+                    .font(.lanaCaptionEmphasis)
+                    .foregroundStyle(Color.lanaAccent)
+            }
+        }
+        .padding(.horizontal, LanaSpacing.md)
+        .padding(.vertical, LanaSpacing.sm)
+        .background {
+            RoundedRectangle(cornerRadius: LanaRadius.sm, style: .continuous)
+                .fill(Color.lanaAccent.opacity(LanaOpacity.subtleTint))
+        }
     }
 }
 

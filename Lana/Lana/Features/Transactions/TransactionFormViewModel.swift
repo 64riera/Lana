@@ -17,6 +17,7 @@
 
 import Foundation
 import OSLog
+import UIKit
 
 @MainActor
 @Observable
@@ -46,6 +47,15 @@ final class TransactionFormViewModel {
     var selectedCategoryID: UUID?
     var selectedAccountID: UUID?
     var transferDestinationID: UUID?
+
+    // MARK: - AI / OCR state (Premium)
+
+    /// Image captured from camera or photo library for OCR.
+    var receiptImage: UIImage?
+    private(set) var isProcessingOCR: Bool = false
+    private(set) var ocrError: String?
+    private(set) var aiSuggestion: String?
+    private(set) var isLoadingAISuggestion: Bool = false
 
     // MARK: - Loaded reference data
 
@@ -181,6 +191,72 @@ final class TransactionFormViewModel {
         } catch {
             logger.error("Failed to delete transaction: \(String(reflecting: error), privacy: .public)")
             return false
+        }
+    }
+
+    // MARK: - Receipt OCR (Premium)
+
+    /// Runs Vision OCR on the receipt image and pre-fills the form
+    /// with extracted data (amount, date, merchant → notes).
+    func processReceipt() async {
+        guard let image = receiptImage else { return }
+        isProcessingOCR = true
+        ocrError = nil
+        defer { isProcessingOCR = false }
+
+        do {
+            let data = try await ReceiptOCRService.scan(image: image)
+            if let amount = data.amount {
+                amountBuffer = AmountBuffer.buffer(from: amount)
+            }
+            if let date = data.date {
+                self.date = date
+            }
+            if let merchant = data.merchant {
+                notes = merchant
+            }
+            // If we got a merchant, try AI categorization.
+            if data.merchant != nil || !notes.isEmpty {
+                await suggestCategory()
+            }
+        } catch {
+            ocrError = error.localizedDescription
+            logger.error("OCR failed: \(String(reflecting: error), privacy: .public)")
+        }
+    }
+
+    // MARK: - AI category suggestion (Premium)
+
+    /// Asks Claude to suggest a category based on the notes/merchant.
+    func suggestCategory() async {
+        let description = notes
+        guard !description.isEmpty else { return }
+        let categoryNames = categoriesForSelectedType.map(\.name)
+        guard !categoryNames.isEmpty else { return }
+
+        isLoadingAISuggestion = true
+        aiSuggestion = nil
+        defer { isLoadingAISuggestion = false }
+
+        do {
+            let suggestion = try await AICategorizationService.suggestCategory(
+                description: description,
+                merchant: nil,
+                availableCategories: categoryNames
+            )
+            if let suggestion, suggestion.confidence > 0.3 {
+                aiSuggestion = suggestion.categoryName
+                // Auto-select if confidence is high.
+                if suggestion.confidence > 0.7 {
+                    if let match = categoriesForSelectedType.first(where: {
+                        $0.name.lowercased() == suggestion.categoryName.lowercased()
+                    }) {
+                        selectedCategoryID = match.id
+                    }
+                }
+            }
+        } catch {
+            logger.info("AI suggestion failed (non-fatal): \(String(reflecting: error), privacy: .public)")
         }
     }
 }

@@ -18,6 +18,7 @@ struct SettingsView: View {
     @Environment(\.isPremium) private var isPremium
     @Environment(\.cloudSyncManager) private var cloudSyncManager
     @State private var showingPaywall: Bool = false
+    @State private var anthropicAPIKey: String = UserDefaults.standard.string(forKey: "anthropicAPIKey") ?? ""
     @State private var showingBackupPassword: Bool = false
     @State private var backupPassword: String = ""
     @State private var backupConfirmPassword: String = ""
@@ -31,6 +32,7 @@ struct SettingsView: View {
             premiumSection
             if isPremium {
                 cloudSyncSection
+                aiSection
             }
             securitySection
             privacySection
@@ -110,6 +112,22 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showingPaywall) {
             PaywallView()
+        }
+    }
+
+    // MARK: - AI features
+
+    private var aiSection: some View {
+        Section {
+            SecureField("API key", text: $anthropicAPIKey)
+                .font(.lanaBody)
+                .onChange(of: anthropicAPIKey) { _, newValue in
+                    UserDefaults.standard.set(newValue, forKey: "anthropicAPIKey")
+                }
+        } header: {
+            Text("AI Features")
+        } footer: {
+            Text("Enter your Anthropic API key to enable receipt scanning and AI-powered category suggestions.")
         }
     }
 
