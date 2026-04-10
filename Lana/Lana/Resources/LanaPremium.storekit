@@ -1,0 +1,158 @@
+{
+  "identifier" : "5D9A5C6B-A71D-4B1A-8F9E-3B7C2E8F1A4D",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "49.99",
+      "familyShareable" : false,
+      "internalID" : "F1A2B3C4-D5E6-7890-ABCD-EF1234567890",
+      "localizations" : [
+        {
+          "description" : "One-time purchase, premium forever",
+          "displayName" : "Lana Premium Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Compra única, premium para siempre",
+          "displayName" : "Lana Premium de por vida",
+          "locale" : "es_MX"
+        }
+      ],
+      "productID" : "sergio.Lana.premium.lifetime",
+      "referenceName" : "Lana Premium Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "1234567890",
+    "_developerTeamID" : "6M47875AQK",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : "2026-04-10T00:00:00Z",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "A1B2C3D4-E5F6-7890-ABCD-EF1234567891",
+      "localizations" : [
+
+      ],
+      "name" : "Lana Premium",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "B2C3D4E5-F6A7-8901-BCDE-F12345678901",
+          "introductoryOffer" : {
+            "displayPrice" : "0",
+            "internalID" : "C3D4E5F6-A7B8-9012-CDEF-123456789012",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Full access with 7-day free trial",
+              "displayName" : "Lana Premium Monthly",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Acceso completo con 7 días de prueba gratis",
+              "displayName" : "Lana Premium Mensual",
+              "locale" : "es_MX"
+            }
+          ],
+          "productID" : "sergio.Lana.premium.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Lana Premium Monthly",
+          "subscriptionGroupID" : "A1B2C3D4-E5F6-7890-ABCD-EF1234567891",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "39.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "D4E5F6A7-B8C9-0123-DEFA-234567890123",
+          "introductoryOffer" : {
+            "displayPrice" : "0",
+            "internalID" : "E5F6A7B8-C9D0-1234-EFAB-345678901234",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            {
+              "description" : "Full access, save 33% vs monthly",
+              "displayName" : "Lana Premium Annual",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Acceso completo, ahorra 33% vs mensual",
+              "displayName" : "Lana Premium Anual",
+              "locale" : "es_MX"
+            }
+          ],
+          "productID" : "sergio.Lana.premium.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Lana Premium Annual",
+          "subscriptionGroupID" : "A1B2C3D4-E5F6-7890-ABCD-EF1234567891",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

@@ -26,6 +26,9 @@ struct LanaApp: App {
     /// Manages biometric lock, auto-lock timeout, and hide amounts.
     @State private var lockManager = AppLockManager()
 
+    /// Manages Premium subscription state via StoreKit 2.
+    @State private var premiumManager = PremiumManager()
+
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -39,9 +42,15 @@ struct LanaApp: App {
         WindowGroup {
             RootView(lockManager: lockManager)
                 .tint(Color.lanaAccent)
+                .task {
+                    await premiumManager.loadProducts()
+                    await premiumManager.checkEntitlements()
+                }
         }
         .modelContainer(modelContainer)
         .environment(\.repositories, repositories)
+        .environment(\.isPremium, premiumManager.isPremium)
+        .environment(\.premiumManager, premiumManager)
         .onChange(of: scenePhase) { _, newPhase in
             switch newPhase {
             case .background:

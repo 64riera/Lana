@@ -15,6 +15,8 @@ struct SettingsView: View {
 
     let lockManager: AppLockManager
 
+    @Environment(\.isPremium) private var isPremium
+    @State private var showingPaywall: Bool = false
     @State private var showingBackupPassword: Bool = false
     @State private var backupPassword: String = ""
     @State private var backupConfirmPassword: String = ""
@@ -25,6 +27,7 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            premiumSection
             securitySection
             privacySection
             backupSection
@@ -64,6 +67,45 @@ struct SettingsView: View {
             if let backupURL {
                 BackupShareSheet(items: [backupURL])
             }
+        }
+    }
+
+    // MARK: - Premium
+
+    private var premiumSection: some View {
+        Section {
+            if isPremium {
+                Label {
+                    HStack {
+                        Text("Lana Premium")
+                        Spacer()
+                        Text("Active")
+                            .font(.lanaSubheadline)
+                            .foregroundStyle(Color.lanaAccent)
+                    }
+                } icon: {
+                    Image(systemName: "crown.fill")
+                        .foregroundStyle(Color.lanaAccent)
+                }
+            } else {
+                Button {
+                    showingPaywall = true
+                } label: {
+                    Label {
+                        HStack {
+                            Text("Upgrade to Premium")
+                            Spacer()
+                            PremiumBadge()
+                        }
+                    } icon: {
+                        Image(systemName: "crown.fill")
+                            .foregroundStyle(Color.lanaAccent)
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showingPaywall) {
+            PaywallView()
         }
     }
 
