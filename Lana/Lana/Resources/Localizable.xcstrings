@@ -2331,6 +2331,503 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "You saved %d%% of your income this period." } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Ahorraste %d%% de tus ingresos este período." } }
       }
+    },
+    "Accounts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Accounts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cuentas" } }
+      }
+    },
+    "New account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New account" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nueva cuenta" } }
+      }
+    },
+    "Edit account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit account" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Editar cuenta" } }
+      }
+    },
+    "Account name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account name" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre de cuenta" } }
+      }
+    },
+    "Account type" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Account type" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tipo de cuenta" } }
+      }
+    },
+    "Debit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Debit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Débito" } }
+      }
+    },
+    "Credit card" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Credit card" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tarjeta de crédito" } }
+      }
+    },
+    "Investment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Investment" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inversión" } }
+      }
+    },
+    "Initial balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Initial balance" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Saldo inicial" } }
+      }
+    },
+    "Current debt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Current debt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Deuda actual" } }
+      }
+    },
+    "Enter the amount you currently owe on this card." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter the amount you currently owe on this card." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ingresa el monto que actualmente debes en esta tarjeta." } }
+      }
+    },
+    "Credit limit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Credit limit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Límite de crédito" } }
+      }
+    },
+    "Statement cutoff day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Statement cutoff day" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Día de corte" } }
+      }
+    },
+    "Payment due day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Payment due day" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Día de pago" } }
+      }
+    },
+    "Not set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not set" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin definir" } }
+      }
+    },
+    "Include in totals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Include in totals" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Incluir en totales" } }
+      }
+    },
+    "When off, this account is excluded from your net worth on the dashboard." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "When off, this account is excluded from your net worth on the dashboard." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Si está desactivado, esta cuenta se excluye de tu patrimonio neto en el panel." } }
+      }
+    },
+    "Archive account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Archive account" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Archivar cuenta" } }
+      }
+    },
+    "Delete account" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete account" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminar cuenta" } }
+      }
+    },
+    "Archive this account?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Archive this account?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Archivar esta cuenta?" } }
+      }
+    },
+    "The account will be hidden but its history preserved." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The account will be hidden but its history preserved." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La cuenta se ocultará pero su historial se conservará." } }
+      }
+    },
+    "Delete this account?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete this account?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Eliminar esta cuenta?" } }
+      }
+    },
+    "This will permanently delete the account and all its transactions." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This will permanently delete the account and all its transactions." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Esto eliminará permanentemente la cuenta y todas sus transacciones." } }
+      }
+    },
+    "Net worth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Net worth" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Patrimonio neto" } }
+      }
+    },
+    "No accounts yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No accounts yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin cuentas aún" } }
+      }
+    },
+    "Add your bank accounts, credit cards, and cash to start tracking." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add your bank accounts, credit cards, and cash to start tracking." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Agrega tus cuentas bancarias, tarjetas de crédito y efectivo para empezar." } }
+      }
+    },
+    "Credit card details" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Credit card details" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Detalles de tarjeta" } }
+      }
+    },
+    "Available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Available" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Disponible" } }
+      }
+    },
+    "Utilization" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Utilization" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Utilización" } }
+      }
+    },
+    "Next cutoff" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next cutoff" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Próximo corte" } }
+      }
+    },
+    "Payment due" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Payment due" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Fecha de pago" } }
+      }
+    },
+    "History" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "History" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Historial" } }
+      }
+    },
+    "No transactions yet for this account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No transactions yet for this account." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin transacciones para esta cuenta aún." } }
+      }
+    },
+    "Transfer from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transfer from %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Transferencia de %@" } }
+      }
+    },
+    "Transfer to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transfer to %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Transferencia a %@" } }
+      }
+    },
+    "Unknown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unknown" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desconocido" } }
+      }
+    },
+    "Archive" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Archive" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Archivar" } }
+      }
+    },
+    "Debts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Debts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Deudas" } }
+      }
+    },
+    "New debt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New debt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nueva deuda" } }
+      }
+    },
+    "Edit debt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit debt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Editar deuda" } }
+      }
+    },
+    "Debt name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Debt name" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nombre de deuda" } }
+      }
+    },
+    "Snowball" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Snowball" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bola de nieve" } }
+      }
+    },
+    "Avalanche" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Avalanche" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Avalancha" } }
+      }
+    },
+    "Strategy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Strategy" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Estrategia" } }
+      }
+    },
+    "Original amount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Original amount" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Monto original" } }
+      }
+    },
+    "Current balance" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Current balance" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Saldo actual" } }
+      }
+    },
+    "Minimum payment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Minimum payment" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pago mínimo" } }
+      }
+    },
+    "Amounts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Amounts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Montos" } }
+      }
+    },
+    "Interest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Interest" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Interés" } }
+      }
+    },
+    "Annual rate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Annual rate" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tasa anual" } }
+      }
+    },
+    "Due day of month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Due day of month" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Día de pago del mes" } }
+      }
+    },
+    "Optional. Link to a credit card or loan account for reference." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Optional. Link to a credit card or loan account for reference." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Opcional. Vincula una tarjeta de crédito o cuenta de préstamo como referencia." } }
+      }
+    },
+    "Payoff calculator" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Payoff calculator" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Calculadora de liquidación" } }
+      }
+    },
+    "Pay off in" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pay off in" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Liquidar en" } }
+      }
+    },
+    "months" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "months" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "meses" } }
+      }
+    },
+    "Monthly payment needed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Monthly payment needed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pago mensual necesario" } }
+      }
+    },
+    "Record payment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Record payment" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Registrar pago" } }
+      }
+    },
+    "Enter the amount you paid toward this debt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter the amount you paid toward this debt." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ingresa el monto que pagaste de esta deuda." } }
+      }
+    },
+    "Pay" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pay" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pagar" } }
+      }
+    },
+    "Make a payment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Make a payment" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hacer un pago" } }
+      }
+    },
+    "Delete debt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete debt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminar deuda" } }
+      }
+    },
+    "Delete this debt?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete this debt?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Eliminar esta deuda?" } }
+      }
+    },
+    "Total debt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total debt" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Deuda total" } }
+      }
+    },
+    "Min. payments" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Min. payments" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pagos mínimos" } }
+      }
+    },
+    "Monthly interest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Monthly interest" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Interés mensual" } }
+      }
+    },
+    "No debts tracked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No debts tracked" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin deudas registradas" } }
+      }
+    },
+    "Add your loans, credit cards, or any liability to plan your payoff." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add your loans, credit cards, or any liability to plan your payoff." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Agrega tus préstamos, tarjetas o cualquier pasivo para planificar su liquidación." } }
+      }
+    },
+    "Paid off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Paid off" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Liquidada" } }
+      }
+    },
+    "1 month left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "1 month left" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "1 mes restante" } }
+      }
+    },
+    "%d months left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%d months left" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%d meses restantes" } }
+      }
+    },
+    "%@ total interest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ total interest" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ interés total" } }
+      }
     }
   },
   "version" : "1.1"

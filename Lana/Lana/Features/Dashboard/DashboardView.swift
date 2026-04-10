@@ -34,10 +34,22 @@ struct DashboardView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink {
-                        ReportsView()
-                    } label: {
-                        Image(systemName: "chart.xyaxis.line")
+                    HStack(spacing: LanaSpacing.lg) {
+                        NavigationLink {
+                            AccountsListView()
+                        } label: {
+                            Image(systemName: "wallet.pass.fill")
+                        }
+                        NavigationLink {
+                            DebtsListView()
+                        } label: {
+                            Image(systemName: "chart.line.downtrend.xyaxis")
+                        }
+                        NavigationLink {
+                            ReportsView()
+                        } label: {
+                            Image(systemName: "chart.xyaxis.line")
+                        }
                     }
                 }
             }

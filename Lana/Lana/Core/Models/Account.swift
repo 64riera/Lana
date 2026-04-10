@@ -39,6 +39,15 @@ final class Account {
     var displayOrder: Int = 0
     var createdAt: Date = Date()
 
+    // MARK: - Credit card fields (only meaningful when type == .credit)
+
+    /// Maximum credit line. Zero means "not a credit card" or "no limit set".
+    var creditLimit: Decimal = 0
+    /// Day of month the statement closes (1–28). Zero means unset.
+    var statementCutoffDay: Int = 0
+    /// Day of month payment is due (1–28). Zero means unset.
+    var paymentDueDay: Int = 0
+
     @Relationship(deleteRule: .nullify, inverse: \Transaction.account)
     var transactions: [Transaction]?
 
@@ -67,7 +76,10 @@ final class Account {
         isArchived: Bool = false,
         includeInTotals: Bool = true,
         displayOrder: Int = 0,
-        createdAt: Date = Date()
+        createdAt: Date = Date(),
+        creditLimit: Decimal = 0,
+        statementCutoffDay: Int = 0,
+        paymentDueDay: Int = 0
     ) {
         self.id = id
         self.name = name
@@ -80,5 +92,8 @@ final class Account {
         self.includeInTotals = includeInTotals
         self.displayOrder = displayOrder
         self.createdAt = createdAt
+        self.creditLimit = creditLimit
+        self.statementCutoffDay = statementCutoffDay
+        self.paymentDueDay = paymentDueDay
     }
 }
