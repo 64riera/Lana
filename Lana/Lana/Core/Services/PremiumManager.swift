@@ -63,9 +63,24 @@ final class PremiumManager {
     }
 
     /// Checks current entitlements from the App Store receipt.
+    /// Also caches the result so `CloudSyncManager.shouldEnableCloudKit`
+    /// can read it synchronously at the next app launch.
     func checkEntitlements() async {
+        let wasPremium = isPremium
         isPremium = await hasActiveEntitlement()
+
+        // When upgrading to Premium, auto-enable cloud sync so the
+        // next app launch creates the container with .automatic.
+        if isPremium && !wasPremium {
+            UserDefaults.standard.set(true, forKey: "cloudSyncEnabled")
+            needsRelaunchForSync = true
+        }
     }
+
+    /// Set when the user upgrades to Premium mid-session. The
+    /// container must be recreated on the next cold launch to
+    /// enable CloudKit mirroring.
+    private(set) var needsRelaunchForSync: Bool = false
 
     // MARK: - Purchase
 

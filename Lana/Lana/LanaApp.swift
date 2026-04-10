@@ -29,6 +29,9 @@ struct LanaApp: App {
     /// Manages Premium subscription state via StoreKit 2.
     @State private var premiumManager = PremiumManager()
 
+    /// Monitors iCloud account and CloudKit sync status.
+    @State private var cloudSyncManager = CloudSyncManager()
+
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -45,18 +48,24 @@ struct LanaApp: App {
                 .task {
                     await premiumManager.loadProducts()
                     await premiumManager.checkEntitlements()
+                    await cloudSyncManager.refresh(isPremium: premiumManager.isPremium)
                 }
         }
         .modelContainer(modelContainer)
         .environment(\.repositories, repositories)
         .environment(\.isPremium, premiumManager.isPremium)
         .environment(\.premiumManager, premiumManager)
+        .environment(\.cloudSyncManager, cloudSyncManager)
         .onChange(of: scenePhase) { _, newPhase in
             switch newPhase {
             case .background:
                 lockManager.handleBackground()
             case .active:
                 lockManager.handleForeground()
+                Task {
+                    await premiumManager.checkEntitlements()
+                    await cloudSyncManager.refresh(isPremium: premiumManager.isPremium)
+                }
             default:
                 break
             }

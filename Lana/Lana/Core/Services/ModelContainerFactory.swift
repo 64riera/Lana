@@ -10,9 +10,14 @@
 //     and the rest of the app picks it up automatically.
 //   - Tests get an in-memory container via the same factory, so the
 //     schema under test always matches production.
-//   - Fase 15 (CloudKit) flips a single flag in
-//     `makeProductionContainer` to opt the container into iCloud sync;
-//     no model file changes.
+//
+//  CloudKit (Fase 15):
+//   When the user is Premium and has opted in to cloud sync,
+//   `CloudSyncManager.shouldEnableCloudKit` returns true and the
+//   container is created with `cloudKitDatabase: .automatic`.
+//   SwiftData then mirrors every local write to the user's private
+//   CloudKit database transparently — no repository changes needed.
+//   Existing local data is uploaded on the first sync.
 //
 //  Development resilience:
 //   In DEBUG, if the container fails to open (which happens whenever
@@ -20,8 +25,7 @@
 //   have not yet written), we wipe the local store and try again.
 //   This is destructive but appropriate for a project that is still
 //   pre-1.0 — the alternative is hand-writing migrations for every
-//   schema iteration during early development. Real migrations land
-//   once the model has stabilized (Fase 14+).
+//   schema iteration during early development.
 //
 
 import Foundation
@@ -48,20 +52,19 @@ enum ModelContainerFactory {
     /// URL explicitly so the dev-only "wipe on failure" recovery has
     /// a known target.
     ///
-    /// `cloudKitDatabase: .none` disables SwiftData's auto-mirroring
-    /// to CloudKit. Lana carries the CloudKit entitlements from Fase 0
-    /// (Premium sync is in the roadmap), but enabling the sync layer
-    /// belongs to Fase 15. Keeping it off here means the container
-    /// stays local-only and the simulator / signed-out iCloud users
-    /// do not hit CKAccountStatusNoAccount failures on every launch.
-    /// Fase 15 will flip this flag to `.automatic` (one line change).
+    /// CloudKit mirroring is enabled when the user is Premium and has
+    /// opted in (`CloudSyncManager.shouldEnableCloudKit`). When off,
+    /// the container stays local-only and the simulator / signed-out
+    /// iCloud users do not hit CKAccountStatusNoAccount failures.
     @MainActor
     static func makeProductionContainer() -> ModelContainer {
         let storeURL = defaultStoreURL()
+        let cloudDB: ModelConfiguration.CloudKitDatabase =
+            CloudSyncManager.shouldEnableCloudKit ? .automatic : .none
         let configuration = ModelConfiguration(
             schema: schema,
             url: storeURL,
-            cloudKitDatabase: .none
+            cloudKitDatabase: cloudDB
         )
 
         do {

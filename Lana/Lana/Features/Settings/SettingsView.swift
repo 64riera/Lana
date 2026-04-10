@@ -16,6 +16,7 @@ struct SettingsView: View {
     let lockManager: AppLockManager
 
     @Environment(\.isPremium) private var isPremium
+    @Environment(\.cloudSyncManager) private var cloudSyncManager
     @State private var showingPaywall: Bool = false
     @State private var showingBackupPassword: Bool = false
     @State private var backupPassword: String = ""
@@ -28,6 +29,9 @@ struct SettingsView: View {
     var body: some View {
         Form {
             premiumSection
+            if isPremium {
+                cloudSyncSection
+            }
             securitySection
             privacySection
             backupSection
@@ -106,6 +110,71 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showingPaywall) {
             PaywallView()
+        }
+    }
+
+    // MARK: - Cloud sync
+
+    private var cloudSyncSection: some View {
+        Section {
+            if let syncManager = cloudSyncManager {
+                Toggle(isOn: Binding(
+                    get: { syncManager.isCloudSyncEnabled },
+                    set: { syncManager.isCloudSyncEnabled = $0 }
+                )) {
+                    Label("iCloud sync", systemImage: "icloud.fill")
+                }
+
+                if syncManager.isCloudSyncEnabled {
+                    HStack {
+                        Text("Status")
+                        Spacer()
+                        syncStatusLabel(syncManager.syncStatus)
+                    }
+                }
+            }
+        } header: {
+            Text("Cloud")
+        } footer: {
+            if cloudSyncManager?.isCloudSyncEnabled == true {
+                if cloudSyncManager?.iCloudAccountAvailable == false {
+                    Text("Sign in to iCloud in Settings to enable sync.")
+                } else {
+                    Text("Your data syncs automatically across all devices signed in to the same iCloud account. Changes take effect on the next app launch.")
+                }
+            } else {
+                Text("Enable to sync your data across all your devices via iCloud.")
+            }
+        }
+    }
+
+    private func syncStatusLabel(_ status: CloudSyncManager.SyncStatus) -> some View {
+        Group {
+            switch status {
+            case .disabled:
+                Text("Off")
+                    .foregroundStyle(Color.lanaSecondaryText)
+            case .noAccount:
+                Label("No iCloud account", systemImage: "exclamationmark.triangle.fill")
+                    .font(.lanaSubheadline)
+                    .foregroundStyle(Color.lanaWarning)
+            case .syncing:
+                HStack(spacing: LanaSpacing.xs) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text("Syncing")
+                }
+                .foregroundStyle(Color.lanaSecondaryText)
+            case .synced:
+                Label("Synced", systemImage: "checkmark.icloud.fill")
+                    .font(.lanaSubheadline)
+                    .foregroundStyle(Color.lanaSuccess)
+            case let .error(message):
+                Label(message, systemImage: "exclamationmark.icloud.fill")
+                    .font(.lanaSubheadline)
+                    .foregroundStyle(Color.lanaExpense)
+                    .lineLimit(1)
+            }
         }
     }
 
