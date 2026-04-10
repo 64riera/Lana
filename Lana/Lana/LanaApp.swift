@@ -23,6 +23,11 @@ struct LanaApp: App {
     /// Bag of repositories propagated through the environment.
     let repositories: LanaRepositories
 
+    /// Manages biometric lock, auto-lock timeout, and hide amounts.
+    @State private var lockManager = AppLockManager()
+
+    @Environment(\.scenePhase) private var scenePhase
+
     init() {
         let container = ModelContainerFactory.makeProductionContainer()
         Self.runSeederIfNeeded(in: container)
@@ -38,7 +43,7 @@ struct LanaApp: App {
             // straight to `RootView`, no overhead, no extra symbols.
             TabView {
                 Tab("App", systemImage: "app.fill") {
-                    RootView()
+                    RootView(lockManager: lockManager)
                 }
                 Tab("DS", systemImage: "paintpalette.fill") {
                     ComponentGallery()
@@ -46,12 +51,22 @@ struct LanaApp: App {
             }
             .tint(Color.lanaAccent)
             #else
-            RootView()
+            RootView(lockManager: lockManager)
                 .tint(Color.lanaAccent)
             #endif
         }
         .modelContainer(modelContainer)
         .environment(\.repositories, repositories)
+        .onChange(of: scenePhase) { _, newPhase in
+            switch newPhase {
+            case .background:
+                lockManager.handleBackground()
+            case .active:
+                lockManager.handleForeground()
+            default:
+                break
+            }
+        }
     }
 
     // MARK: - First-launch seeding

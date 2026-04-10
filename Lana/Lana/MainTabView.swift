@@ -2,23 +2,17 @@
 //  MainTabView.swift
 //  Lana
 //
-//  Tab container shown after onboarding completes. Holds the
-//  dashboard (home) and the transactions list. Future phases will
-//  add Budgets, Goals and Settings tabs alongside these two.
-//
-//  Why a TabView and not a sidebar / nav stack:
-//   - Lana's primary screens are siblings, not children. The
-//     dashboard summarizes; the list captures and edits. They are
-//     equally entry-able and the tab bar is the iOS-idiomatic way
-//     to express that.
-//   - The plan-doc explicitly favors a flat navigation tree over a
-//     deep one for personal-finance use cases ("3-second story").
+//  Tab container shown after onboarding completes. Holds the core
+//  feature tabs plus settings. Settings is at the end — convention
+//  in finance apps is to keep the most-used features leftmost.
 //
 
 import SwiftUI
 
 struct MainTabView: View {
     @Environment(\.repositories) private var repositories
+
+    let lockManager: AppLockManager
 
     var body: some View {
         TabView {
@@ -34,25 +28,20 @@ struct MainTabView: View {
             Tab("Goals", systemImage: "target") {
                 GoalsListView()
             }
-            Tab("Recurring", systemImage: "repeat") {
-                RecurringListView()
+            Tab("Settings", systemImage: "gearshape.fill") {
+                NavigationStack {
+                    SettingsView(lockManager: lockManager)
+                }
             }
         }
         .tint(Color.lanaAccent)
         // On every app activation: materialize past-due recurring
         // transactions, then evaluate budgets so any threshold
-        // crossings (driven either by the new transactions or by
-        // catch-up imports) post their notification right away.
-        // Both passes are idempotent fire-and-forget — they never
-        // block UI and do nothing when nothing is due.
+        // crossings post their notification right away.
         .task {
             guard let repositories else { return }
             await RecurrenceEngineRunner(repositories: repositories).run()
             await BudgetAlertService(repositories: repositories).evaluate()
         }
     }
-}
-
-#Preview {
-    MainTabView()
 }

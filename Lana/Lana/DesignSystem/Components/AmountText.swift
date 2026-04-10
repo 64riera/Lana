@@ -39,6 +39,8 @@ struct AmountText: View {
         }
     }
 
+    @Environment(\.hideAmounts) private var hideAmounts
+
     let amount: Decimal
     let kind: Kind
     var formatter: CurrencyFormatter = .mxn
@@ -55,6 +57,9 @@ struct AmountText: View {
     }
 
     private var displayString: String {
+        if hideAmounts {
+            return formatter.redactedString(from: amount)
+        }
         // The formatter already adds a `−` for negatives, but we want
         // to control the `+` for income as well, so we always work
         // against the absolute value and prepend the sign ourselves.

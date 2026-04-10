@@ -2,15 +2,12 @@
 //  RootView.swift
 //  Lana
 //
-//  Single decision point between the first-launch onboarding flow
-//  and the main app. Reads `hasCompletedOnboarding` from
-//  `@AppStorage`, so the moment `OnboardingViewModel.finish()`
-//  flips that key the root re-renders into the real app
-//  automatically — no notification, no event, no callback.
+//  Single decision point between first-launch onboarding, the locked
+//  state, and the main app. Reads `hasCompletedOnboarding` from
+//  `@AppStorage` and `isLocked` from `AppLockManager`.
 //
-//  Kept as its own tiny view (instead of an `if` inside `LanaApp`)
-//  so the conditional lives in the SwiftUI body and can react to
-//  the `@AppStorage` changes that only work inside views.
+//  Also propagates the `hideAmounts` environment value so every child
+//  view can redact monetary amounts when the privacy mode is active.
 //
 
 import SwiftUI
@@ -19,18 +16,20 @@ struct RootView: View {
     @AppStorage(OnboardingViewModel.StorageKey.hasCompletedOnboarding)
     private var hasCompletedOnboarding: Bool = false
 
+    let lockManager: AppLockManager
+
     var body: some View {
         Group {
-            if hasCompletedOnboarding {
-                MainTabView()
-            } else {
+            if !hasCompletedOnboarding {
                 OnboardingFlow()
+            } else if lockManager.isLocked {
+                LockScreenView(lockManager: lockManager)
+            } else {
+                MainTabView(lockManager: lockManager)
             }
         }
         .animation(LanaAnimation.smooth, value: hasCompletedOnboarding)
+        .animation(LanaAnimation.smooth, value: lockManager.isLocked)
+        .environment(\.hideAmounts, lockManager.hideAmounts)
     }
-}
-
-#Preview {
-    RootView()
 }

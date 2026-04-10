@@ -2828,6 +2828,202 @@
         "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ total interest" } },
         "es" : { "stringUnit" : { "state" : "translated", "value" : "%@ interés total" } }
       }
+    },
+    "Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Configuración" } }
+      }
+    },
+    "Security" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Security" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Seguridad" } }
+      }
+    },
+    "Biometric lock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Biometric lock" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bloqueo biométrico" } }
+      }
+    },
+    "Not available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not available" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No disponible" } }
+      }
+    },
+    "Auto-lock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Auto-lock" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Bloqueo automático" } }
+      }
+    },
+    "Immediately" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Immediately" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Inmediatamente" } }
+      }
+    },
+    "After 1 minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "After 1 minute" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Después de 1 minuto" } }
+      }
+    },
+    "After 5 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "After 5 minutes" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Después de 5 minutos" } }
+      }
+    },
+    "After 15 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "After 15 minutes" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Después de 15 minutos" } }
+      }
+    },
+    "The app will lock after the chosen time in the background." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The app will lock after the chosen time in the background." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "La app se bloqueará después del tiempo elegido en segundo plano." } }
+      }
+    },
+    "Privacy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Privacidad" } }
+      }
+    },
+    "Hide amounts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hide amounts" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ocultar montos" } }
+      }
+    },
+    "Replaces all monetary values with dots so you can use the app discreetly." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Replaces all monetary values with dots so you can use the app discreetly." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reemplaza todos los valores monetarios con puntos para usar la app discretamente." } }
+      }
+    },
+    "Data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Data" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Datos" } }
+      }
+    },
+    "Export encrypted backup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Export encrypted backup" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Exportar respaldo cifrado" } }
+      }
+    },
+    "Exports all your data as an encrypted file. Keep the password safe — it cannot be recovered." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Exports all your data as an encrypted file. Keep the password safe — it cannot be recovered." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Exporta todos tus datos como un archivo cifrado. Guarda la contraseña — no se puede recuperar." } }
+      }
+    },
+    "Password" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Password" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Contraseña" } }
+      }
+    },
+    "Confirm password" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Confirm password" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Confirmar contraseña" } }
+      }
+    },
+    "Export" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Export" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Exportar" } }
+      }
+    },
+    "Choose a password to encrypt your backup. You will need it to restore." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a password to encrypt your backup. You will need it to restore." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elige una contraseña para cifrar tu respaldo. La necesitarás para restaurar." } }
+      }
+    },
+    "Backup failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Backup failed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Respaldo fallido" } }
+      }
+    },
+    "Failed to encrypt backup data." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Failed to encrypt backup data." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No se pudo cifrar los datos de respaldo." } }
+      }
+    },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Versión" } }
+      }
+    },
+    "About" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Acerca de" } }
+      }
+    },
+    "Lana is locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Lana is locked" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Lana está bloqueada" } }
+      }
+    },
+    "Authenticate to access your finances" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Authenticate to access your finances" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Autentícate para acceder a tus finanzas" } }
+      }
+    },
+    "Use Passcode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Use Passcode" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Usar código" } }
+      }
+    },
+    "Unlock Lana to access your finances" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unlock Lana to access your finances" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Desbloquea Lana para acceder a tus finanzas" } }
+      }
     }
   },
   "version" : "1.1"

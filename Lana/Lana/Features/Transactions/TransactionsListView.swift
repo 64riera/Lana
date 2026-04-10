@@ -41,6 +41,15 @@ struct TransactionsListView: View {
             }
             .background(Color.lanaBackground)
             .navigationTitle("Transactions")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        RecurringListView()
+                    } label: {
+                        Image(systemName: "repeat")
+                    }
+                }
+            }
             .task {
                 if viewModel == nil, let repositories {
                     viewModel = TransactionsListViewModel(repositories: repositories)

@@ -1,0 +1,214 @@
+//
+//  SettingsView.swift
+//  Lana
+//
+//  App settings screen. Fase 12 scope: security & privacy section
+//  (biometric lock, auto-lock timeout, hide amounts, encrypted
+//  backup export). Future phases add currency, appearance, and
+//  premium-related settings.
+//
+
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(\.repositories) private var repositories
+
+    let lockManager: AppLockManager
+
+    @State private var showingBackupPassword: Bool = false
+    @State private var backupPassword: String = ""
+    @State private var backupConfirmPassword: String = ""
+    @State private var showingShareSheet: Bool = false
+    @State private var backupURL: URL?
+    @State private var backupError: String?
+    @State private var isExporting: Bool = false
+
+    var body: some View {
+        Form {
+            securitySection
+            privacySection
+            backupSection
+            aboutSection
+        }
+        .navigationTitle("Settings")
+        .navigationBarTitleDisplayMode(.large)
+        .alert(
+            "Export encrypted backup",
+            isPresented: $showingBackupPassword
+        ) {
+            SecureField("Password", text: $backupPassword)
+            SecureField("Confirm password", text: $backupConfirmPassword)
+            Button("Export") { exportBackup() }
+                .disabled(backupPassword.count < 4 || backupPassword != backupConfirmPassword)
+            Button("Cancel", role: .cancel) {
+                backupPassword = ""
+                backupConfirmPassword = ""
+            }
+        } message: {
+            Text("Choose a password to encrypt your backup. You will need it to restore.")
+        }
+        .alert(
+            "Backup failed",
+            isPresented: .init(
+                get: { backupError != nil },
+                set: { if !$0 { backupError = nil } }
+            )
+        ) {
+            Button("OK") { backupError = nil }
+        } message: {
+            if let backupError {
+                Text(verbatim: backupError)
+            }
+        }
+        .sheet(isPresented: $showingShareSheet) {
+            if let backupURL {
+                BackupShareSheet(items: [backupURL])
+            }
+        }
+    }
+
+    // MARK: - Security
+
+    private var securitySection: some View {
+        Section {
+            if lockManager.isBiometricAvailable {
+                Toggle(isOn: Binding(
+                    get: { lockManager.isAppLockEnabled },
+                    set: { lockManager.isAppLockEnabled = $0 }
+                )) {
+                    Label(
+                        "Lock with \(lockManager.biometricTypeName)",
+                        systemImage: "lock.fill"
+                    )
+                }
+            } else {
+                HStack {
+                    Label("Biometric lock", systemImage: "lock.fill")
+                    Spacer()
+                    Text("Not available")
+                        .font(.lanaSubheadline)
+                        .foregroundStyle(Color.lanaSecondaryText)
+                }
+            }
+
+            if lockManager.isAppLockEnabled {
+                Picker(selection: Binding(
+                    get: { lockManager.autoLockMinutes },
+                    set: { lockManager.autoLockMinutes = $0 }
+                )) {
+                    Text("Immediately").tag(0)
+                    Text("After 1 minute").tag(1)
+                    Text("After 5 minutes").tag(5)
+                    Text("After 15 minutes").tag(15)
+                } label: {
+                    Text("Auto-lock")
+                }
+            }
+        } header: {
+            Text("Security")
+        } footer: {
+            if lockManager.isAppLockEnabled {
+                Text("The app will lock after the chosen time in the background.")
+            }
+        }
+    }
+
+    // MARK: - Privacy
+
+    private var privacySection: some View {
+        Section {
+            Toggle(isOn: Binding(
+                get: { lockManager.hideAmounts },
+                set: { lockManager.hideAmounts = $0 }
+            )) {
+                Label("Hide amounts", systemImage: "eye.slash.fill")
+            }
+        } header: {
+            Text("Privacy")
+        } footer: {
+            Text("Replaces all monetary values with dots so you can use the app discreetly.")
+        }
+    }
+
+    // MARK: - Backup
+
+    private var backupSection: some View {
+        Section {
+            Button {
+                showingBackupPassword = true
+            } label: {
+                Label {
+                    Text("Export encrypted backup")
+                } icon: {
+                    if isExporting {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "lock.doc.fill")
+                    }
+                }
+            }
+            .disabled(isExporting)
+        } header: {
+            Text("Data")
+        } footer: {
+            Text("Exports all your data as an encrypted file. Keep the password safe — it cannot be recovered.")
+        }
+    }
+
+    // MARK: - About
+
+    private var aboutSection: some View {
+        Section {
+            HStack {
+                Text("Version")
+                Spacer()
+                Text(verbatim: appVersion)
+                    .foregroundStyle(Color.lanaSecondaryText)
+            }
+        } header: {
+            Text("About")
+        }
+    }
+
+    private var appVersion: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+        return "\(version) (\(build))"
+    }
+
+    // MARK: - Export action
+
+    private func exportBackup() {
+        guard let repositories, backupPassword.count >= 4 else { return }
+        let password = backupPassword
+        backupPassword = ""
+        backupConfirmPassword = ""
+        isExporting = true
+
+        Task {
+            do {
+                let url = try await BackupExporter.export(
+                    repositories: repositories,
+                    password: password
+                )
+                backupURL = url
+                showingShareSheet = true
+            } catch {
+                backupError = error.localizedDescription
+            }
+            isExporting = false
+        }
+    }
+}
+
+// MARK: - Share sheet
+
+private struct BackupShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
