@@ -50,19 +50,27 @@ struct ReportsView: View {
     @ViewBuilder
     private var content: some View {
         if let viewModel {
-            ScrollView {
-                VStack(spacing: LanaSpacing.lg) {
-                    periodPicker(viewModel: viewModel)
-                    incomeExpenseChart(viewModel: viewModel)
-                    balanceTrendChart(viewModel: viewModel)
-                    categoryDonut(viewModel: viewModel)
-                    metricsCard(viewModel: viewModel)
-                    insightsCard(viewModel: viewModel)
+            if viewModel.loadError != nil {
+                ErrorState(
+                    title: "Could not load reports",
+                    message: viewModel.loadError?.localizedDescription,
+                    retryAction: { Task { await viewModel.reload() } }
+                )
+            } else {
+                ScrollView {
+                    VStack(spacing: LanaSpacing.lg) {
+                        periodPicker(viewModel: viewModel)
+                        incomeExpenseChart(viewModel: viewModel)
+                        balanceTrendChart(viewModel: viewModel)
+                        categoryDonut(viewModel: viewModel)
+                        metricsCard(viewModel: viewModel)
+                        insightsCard(viewModel: viewModel)
+                    }
+                    .padding(.horizontal, LanaSpacing.lg)
+                    .padding(.bottom, LanaSpacing.xl)
                 }
-                .padding(.horizontal, LanaSpacing.lg)
-                .padding(.bottom, LanaSpacing.xl)
+                .refreshable { await viewModel.reload() }
             }
-            .refreshable { await viewModel.reload() }
         } else {
             LoadingView()
         }

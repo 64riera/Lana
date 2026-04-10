@@ -65,7 +65,13 @@ struct DebtsListView: View {
     @ViewBuilder
     private var content: some View {
         if let viewModel {
-            if viewModel.activeRows.isEmpty && viewModel.paidOffRows.isEmpty {
+            if viewModel.loadError != nil {
+                ErrorState(
+                    title: "Could not load debts",
+                    message: viewModel.loadError?.localizedDescription,
+                    retryAction: { Task { await viewModel.reload() } }
+                )
+            } else if viewModel.activeRows.isEmpty && viewModel.paidOffRows.isEmpty {
                 emptyState
             } else {
                 ScrollView {

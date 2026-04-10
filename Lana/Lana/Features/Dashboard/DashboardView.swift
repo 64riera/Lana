@@ -87,7 +87,13 @@ struct DashboardView: View {
 
     @ViewBuilder
     private var content: some View {
-        if let viewModel {
+        if let viewModel, viewModel.loadError != nil {
+            ErrorState(
+                title: "Could not load dashboard",
+                message: viewModel.loadError?.localizedDescription,
+                retryAction: { Task { await viewModel.reload() } }
+            )
+        } else if let viewModel {
             ScrollView {
                 VStack(spacing: LanaSpacing.lg) {
                     balanceHeader(viewModel: viewModel)

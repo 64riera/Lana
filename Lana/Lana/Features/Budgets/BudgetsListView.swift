@@ -72,7 +72,13 @@ struct BudgetsListView: View {
     @ViewBuilder
     private var content: some View {
         if let viewModel {
-            if viewModel.rows.isEmpty {
+            if viewModel.loadError != nil {
+                ErrorState(
+                    title: "Could not load budgets",
+                    message: viewModel.loadError?.localizedDescription,
+                    retryAction: { Task { await viewModel.reload() } }
+                )
+            } else if viewModel.rows.isEmpty {
                 emptyState
             } else {
                 ScrollView {

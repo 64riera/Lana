@@ -50,6 +50,7 @@ struct CategoryIcon: View {
                 .foregroundStyle(tint)
         }
         .frame(width: size.diameter, height: size.diameter)
+        .accessibilityHidden(true)
     }
 }
 

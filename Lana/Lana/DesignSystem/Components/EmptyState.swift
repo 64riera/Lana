@@ -72,6 +72,7 @@ struct EmptyState: View {
         }
         .padding(LanaSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityElement(children: .combine)
     }
 }
 

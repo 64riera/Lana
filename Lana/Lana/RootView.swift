@@ -28,8 +28,8 @@ struct RootView: View {
                 MainTabView(lockManager: lockManager)
             }
         }
-        .animation(LanaAnimation.smooth, value: hasCompletedOnboarding)
-        .animation(LanaAnimation.smooth, value: lockManager.isLocked)
+        .lanaAnimation(LanaAnimation.smooth, value: hasCompletedOnboarding)
+        .lanaAnimation(LanaAnimation.smooth, value: lockManager.isLocked)
         .environment(\.hideAmounts, lockManager.hideAmounts)
     }
 }

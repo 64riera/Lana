@@ -79,7 +79,13 @@ struct TransactionsListView: View {
     @ViewBuilder
     private var content: some View {
         if let viewModel {
-            if viewModel.groups.isEmpty {
+            if viewModel.loadError != nil {
+                ErrorState(
+                    title: "Could not load transactions",
+                    message: viewModel.loadError?.localizedDescription,
+                    retryAction: { Task { await viewModel.reload() } }
+                )
+            } else if viewModel.groups.isEmpty {
                 emptyState
             } else {
                 groupedList(viewModel: viewModel)
@@ -231,6 +237,18 @@ private struct TransactionRow: View {
         }
         .padding(LanaSpacing.lg)
         .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(accessibilityDescription)
+    }
+
+    private var accessibilityDescription: String {
+        let kind = switch transaction.type {
+        case .income: String(localized: "Income")
+        case .expense: String(localized: "Expense")
+        case .transfer: String(localized: "Transfer")
+        }
+        let formatted = CurrencyFormatter.current.string(from: transaction.amount)
+        return "\(kind), \(title), \(formatted)"
     }
 
     private var title: String {

@@ -76,7 +76,13 @@ struct RecurringListView: View {
     @ViewBuilder
     private var content: some View {
         if let viewModel {
-            if viewModel.active.isEmpty && viewModel.paused.isEmpty {
+            if viewModel.loadError != nil {
+                ErrorState(
+                    title: "Could not load recurring transactions",
+                    message: viewModel.loadError?.localizedDescription,
+                    retryAction: { Task { await viewModel.reload() } }
+                )
+            } else if viewModel.active.isEmpty && viewModel.paused.isEmpty {
                 emptyState
             } else {
                 ScrollView {
