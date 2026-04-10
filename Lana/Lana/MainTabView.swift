@@ -31,6 +31,9 @@ struct MainTabView: View {
             Tab("Budgets", systemImage: "chart.bar.fill") {
                 BudgetsListView()
             }
+            Tab("Goals", systemImage: "target") {
+                GoalsListView()
+            }
             Tab("Recurring", systemImage: "repeat") {
                 RecurringListView()
             }
