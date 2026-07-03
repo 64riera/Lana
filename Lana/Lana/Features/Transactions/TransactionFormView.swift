@@ -28,6 +28,7 @@ struct TransactionFormView: View {
     @Environment(\.repositories) private var repositories
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isPremium) private var isPremium
+    @Environment(\.streakService) private var streakService
 
     @State private var viewModel: TransactionFormViewModel
     @State private var showingNotesEditor: Bool = false
@@ -68,7 +69,10 @@ struct TransactionFormView: View {
             .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
-            .task { await viewModel.load() }
+            .task {
+                viewModel.streakService = streakService
+                await viewModel.load()
+            }
             .sheet(isPresented: $showingNotesEditor) {
                 NotesEditorSheet(notes: $viewModel.notes)
             }

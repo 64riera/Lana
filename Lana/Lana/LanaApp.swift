@@ -23,6 +23,9 @@ struct LanaApp: App {
     /// Bag of repositories propagated through the environment.
     let repositories: LanaRepositories
 
+    /// Tracks the user's consecutive-day logging streak.
+    let streakService: StreakService
+
     /// Manages biometric lock, auto-lock timeout, and hide amounts.
     @State private var lockManager = AppLockManager()
 
@@ -39,6 +42,7 @@ struct LanaApp: App {
         Self.runSeederIfNeeded(in: container)
         self.modelContainer = container
         self.repositories = LanaRepositories(context: container.mainContext)
+        self.streakService = StreakService(context: container.mainContext)
     }
 
     var body: some Scene {
@@ -56,6 +60,7 @@ struct LanaApp: App {
         .environment(\.isPremium, premiumManager.isPremium)
         .environment(\.premiumManager, premiumManager)
         .environment(\.cloudSyncManager, cloudSyncManager)
+        .environment(\.streakService, streakService)
         .onChange(of: scenePhase) { _, newPhase in
             switch newPhase {
             case .background:

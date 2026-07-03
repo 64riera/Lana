@@ -45,6 +45,7 @@ enum ModelContainerFactory {
         Goal.self,
         Debt.self,
         CurrencyRate.self,
+        Streak.self,
     ])
 
     /// Production container, persisted on disk in the app's Application

@@ -61,6 +61,7 @@ final class DashboardViewModel {
     private(set) var dailyExpenses: [DailyExpense] = []
     private(set) var topCategories: [CategoryTotal] = []
     private(set) var topBudgets: [BudgetSnapshot] = []
+    private(set) var streakState: StreakState = .none
     private(set) var isLoading: Bool = false
     private(set) var loadError: Error?
 
@@ -73,14 +74,17 @@ final class DashboardViewModel {
 
     private let repositories: LanaRepositories
     private let calendar: Calendar
+    private let streakService: StreakService?
     private let logger = Logger(subsystem: "sergio.Lana", category: "dashboard")
 
     init(
         repositories: LanaRepositories,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        streakService: StreakService? = nil
     ) {
         self.repositories = repositories
         self.calendar = calendar
+        self.streakService = streakService
     }
 
     /// Refreshes every dashboard slice from the repositories.
@@ -125,6 +129,16 @@ final class DashboardViewModel {
                 limit: 3
             )
             displayCurrencyCode = accounts.first?.currencyCode ?? displayCurrencyCode
+
+            if let streakService {
+                // One-time rebuild for existing installs that pre-date
+                // the streak feature.
+                await streakService.rebuildFromHistory(
+                    using: repositories.transaction
+                )
+                streakState = streakService.streakState()
+            }
+
             loadError = nil
         } catch {
             loadError = error

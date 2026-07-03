@@ -74,8 +74,15 @@ extension Color {
     ///   - light: hex in 0xRRGGBB format for light mode
     ///   - dark: hex in 0xRRGGBB format for dark mode
     static func lanaDynamic(light: UInt32, dark: UInt32) -> Color {
-        Color(uiColor: UIColor { trait in
-            UIColor(lanaHex: trait.userInterfaceStyle == .dark ? dark : light)
+        // Pre-create both UIColor variants eagerly. The dynamic
+        // provider closure is marked @Sendable to break @MainActor
+        // isolation inheritance — SwiftUI's async render thread
+        // resolves dynamic colors off the main thread and Swift 6
+        // strict concurrency asserts if the closure is actor-isolated.
+        let lightColor = UIColor(lanaHex: light)
+        let darkColor = UIColor(lanaHex: dark)
+        return Color(uiColor: UIColor { @Sendable trait in
+            trait.userInterfaceStyle == .dark ? darkColor : lightColor
         })
     }
 

@@ -96,6 +96,8 @@ final class TransactionFormViewModel {
 
     let mode: Mode
     private let repositories: LanaRepositories
+    /// Set from the view after init so the environment value is available.
+    var streakService: StreakService?
     private let logger = Logger(subsystem: "sergio.Lana", category: "transactionForm")
 
     init(mode: Mode = .create, repositories: LanaRepositories) {
@@ -174,6 +176,7 @@ final class TransactionFormViewModel {
                 transaction.transferDestination = type == .transfer ? destination : nil
                 try await repositories.transaction.update(transaction)
             }
+            streakService?.recordActivity(on: date)
             return true
         } catch {
             logger.error("Failed to save transaction: \(String(reflecting: error), privacy: .public)")

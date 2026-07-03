@@ -20,6 +20,7 @@ import SwiftUI
 struct DashboardView: View {
     @Environment(\.repositories) private var repositories
     @Environment(\.isPremium) private var isPremium
+    @Environment(\.streakService) private var streakService
 
     let lockManager: AppLockManager
 
@@ -67,7 +68,10 @@ struct DashboardView: View {
             }
             .task {
                 if viewModel == nil, let repositories {
-                    viewModel = DashboardViewModel(repositories: repositories)
+                    viewModel = DashboardViewModel(
+                        repositories: repositories,
+                        streakService: streakService
+                    )
                 }
                 await viewModel?.reload()
             }
@@ -97,6 +101,7 @@ struct DashboardView: View {
             ScrollView {
                 VStack(spacing: LanaSpacing.lg) {
                     balanceHeader(viewModel: viewModel)
+                    StreakCard(state: viewModel.streakState)
                     monthCard(viewModel: viewModel)
                     if !viewModel.topBudgets.isEmpty {
                         budgetsCard(viewModel: viewModel)
